@@ -476,6 +476,22 @@ function dedupeMCQs(mcqs) {
   });
 }
 
+function randomizeAnswerOrder(question) {
+  const opts = Array.isArray(question?.opts) ? [...question.opts] : [];
+  if (opts.length < 2) return question;
+
+  const safeIndex = Number.isInteger(question?.c) ? question.c : 0;
+  const validIndex = Math.min(Math.max(safeIndex, 0), opts.length - 1);
+  const order = Array.from({ length: opts.length }, (_, i) => i);
+  shuffle(order);
+
+  return {
+    ...question,
+    opts: order.map((index) => opts[index]),
+    c: order.indexOf(validIndex),
+  };
+}
+
 /**
  * Generates a full 35-question fallback set:
  * 25 MCQs + 5 Text + 5 Code questions
@@ -510,11 +526,11 @@ export function buildFallbackQuestions({ role, language, difficulty }) {
     availableMCQs = [...availableMCQs, ...availableMCQs].slice(0, 25);
   }
 
-  const mcqs = availableMCQs.slice(0, 25);
+  const mcqs = availableMCQs.slice(0, 25).map(randomizeAnswerOrder);
   const textPool = TEXT[diff] || TEXT["Medium"];
   const texts = shuffle(textPool).slice(0, 5);
   const codePool = getCodeBank(language);
-  const codes = shuffle(codePool).slice(0, Math.min(5, codePool.length));
+  const codes = shuffle(codePool).slice(0, Math.min(5, codePool.length)).map(randomizeAnswerOrder);
 
   const questions = [];
   let qid = 1;

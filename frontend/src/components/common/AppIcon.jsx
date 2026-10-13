@@ -682,8 +682,18 @@ export function IconGoogleLogo({ size = 18, ...props }) {
   );
 }
 
+export function IconShield({ size = 18, color = "currentColor", ...props }) {
+  return (
+    <SvgBase size={size} color={color} {...props}>
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+    </SvgBase>
+  );
+}
+
 /* ── Universal Map for Dynamic Lookup ── */
 const ICON_MAP = {
+  shield: IconShield,
+  security: IconShield,
   user: IconUser,
   "user-plus": IconUserPlus,
   check: IconCheck,

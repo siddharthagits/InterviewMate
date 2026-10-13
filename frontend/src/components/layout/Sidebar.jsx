@@ -197,14 +197,9 @@ function Sidebar({ isOpen, onToggle, onClose, isMobile }) {
             to="/dashboard"
             onClick={onClose}
             className={`sidebar-link${pathname === "/dashboard" ? " active" : ""}`}
-            style={pathname === "/dashboard" ? {
-              background: "rgba(196,181,253,0.12)",
-              color: "#c4b5fd",
-              border: "1px solid rgba(196,181,253,0.3)",
-            } : undefined}
             title={isOpen || isMobile ? undefined : "Dashboard"}
           >
-            <span className="sidebar-icon" style={pathname === "/dashboard" ? { color: "#c4b5fd" } : undefined}>
+            <span className="sidebar-icon">
               {Ic.dashboard}
             </span>
             {(isOpen || isMobile) && <span className="sidebar-link-label">Dashboard</span>}

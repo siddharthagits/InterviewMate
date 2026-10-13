@@ -117,19 +117,20 @@ function StatsStrip() {
     { val: "Instant", label: "Results" },
   ];
   return (
-    <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 32 }}>
+    <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
       {stats.map(({ val, label }) => (
         <div key={label} style={{
-          background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)",
-          borderRadius: 14, padding: "14px 22px", textAlign: "center",
+          background: "var(--card)", border: "1px solid var(--border)",
+          borderRadius: 14, padding: "10px 18px", textAlign: "center", minWidth: 88,
+          boxShadow: "0 2px 8px rgba(0,0,0,0.03)",
         }}>
           <div style={{
-            fontSize: 22, fontWeight: 900, fontFamily: "'Sora', sans-serif",
+            fontSize: 20, fontWeight: 900, fontFamily: "'Sora', sans-serif",
             background: "var(--accent-gradient)",
             WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
             letterSpacing: "-0.5px",
           }}>{val}</div>
-          <div style={{ fontSize: 11, color: "var(--text-muted)", marginTop: 3, fontWeight: 500 }}>{label}</div>
+          <div style={{ fontSize: 11, color: "var(--text-muted)", marginTop: 2, fontWeight: 500 }}>{label}</div>
         </div>
       ))}
     </div>
@@ -158,8 +159,8 @@ export default function QuestionBank() {
         {/* ── Hero ── */}
       <div style={{
         background: "linear-gradient(180deg, rgba(124,58,237,0.09) 0%, transparent 100%)",
-        borderBottom: "1px solid rgba(255,255,255,0.05)",
-        padding: "52px 40px 44px",
+        borderBottom: "1px solid var(--border)",
+        padding: "36px 40px 24px",
         position: "relative", overflow: "hidden",
       }}>
         {/* Top glow line */}
@@ -173,7 +174,7 @@ export default function QuestionBank() {
           {/* Breadcrumb */}
           <Link to="/" style={{
             fontSize: 13, color: "var(--text-muted)", textDecoration: "none",
-            display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 28,
+            display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 20,
             transition: "color 0.15s",
           }}
             onMouseEnter={e => e.currentTarget.style.color = "var(--violet-light)"}
@@ -182,17 +183,17 @@ export default function QuestionBank() {
             ← Back to Home
           </Link>
 
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 24 }}>
-            <div style={{ maxWidth: 560 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 20, marginBottom: 20 }}>
+            <div style={{ maxWidth: 640 }}>
               {/* Borderless Eyebrow */}
-              <div className="glow-pill" style={{ marginBottom: 14 }}>
+              <div className="glow-pill" style={{ marginBottom: 12 }}>
                 <span style={{ width: 18, height: 1.5, background: "var(--violet-light)", display: "inline-block", borderRadius: 2 }} />
                 <span>Subject-wise Question Bank</span>
               </div>
               <h1 style={{
-                fontSize: "clamp(26px, 4vw, 44px)", fontWeight: 900,
+                fontSize: "clamp(26px, 4vw, 42px)", fontWeight: 900,
                 fontFamily: "'Sora', sans-serif", letterSpacing: "-1.5px",
-                marginBottom: 14, lineHeight: 1.1,
+                marginBottom: 10, lineHeight: 1.15,
               }}>
                 Master Every{" "}
                 <span style={{
@@ -202,42 +203,20 @@ export default function QuestionBank() {
                   CS Topic
                 </span>
               </h1>
-              <p style={{ color: "var(--text-muted)", fontSize: 15, lineHeight: 1.75 }}>
+              <p style={{ color: "var(--text-muted)", fontSize: 15, lineHeight: 1.6, margin: 0 }}>
                 Structured question banks for core CS subjects — browse & learn at your own pace,
                 or take a timed test to check your readiness. No internet needed after load.
               </p>
-              <StatsStrip />
             </div>
 
-            {/* Quick subject preview */}
-            <div style={{
-              background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)",
-              borderRadius: 18, padding: "20px 24px", minWidth: 220,
-            }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 14 }}>
-                All Subjects
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                {SUBJECTS.map(s => (
-                  <Link key={s.id} to={`/question-bank/${s.id}`} style={{
-                    display: "flex", alignItems: "center", gap: 10, textDecoration: "none",
-                    fontSize: 13, color: "var(--text-muted)", padding: "6px 10px",
-                    borderRadius: 8, transition: "all 0.15s",
-                  }}
-                    onMouseEnter={e => { e.currentTarget.style.background = "var(--bg2)"; e.currentTarget.style.color = "var(--text)"; }}
-                    onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "var(--text-muted)"; }}
-                  >
-                    <AppIcon name={s.icon} size={16} color="var(--violet-light)" />
-                    <span style={{ fontWeight: 600 }}>{s.shortName}</span>
-                    <span style={{ marginLeft: "auto", fontSize: 10, opacity: 0.7 }}>{QUESTIONS[s.id]?.length ?? 0} Qs</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
+            <StatsStrip />
           </div>
 
           {/* Filters row */}
-          <div style={{ display: "flex", gap: 12, marginTop: 28, flexWrap: "wrap", alignItems: "center" }}>
+          <div style={{
+            display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center",
+            paddingTop: 16, borderTop: "1px solid var(--border)",
+          }}>
             {/* Search */}
             <div style={{ position: "relative" }}>
               <input
@@ -245,7 +224,7 @@ export default function QuestionBank() {
                 placeholder="Search subjects or topics…"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                style={{ paddingLeft: 38, width: 260, fontSize: 13 }}
+                style={{ paddingLeft: 38, width: 280, fontSize: 13 }}
               />
               <span style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", display: "flex", alignItems: "center", color: "var(--text-muted)" }}><AppIcon name="search" size={14} color="var(--text-muted)" /></span>
             </div>
@@ -263,6 +242,10 @@ export default function QuestionBank() {
                   {d === "all" ? "All Levels" : d}
                 </button>
               ))}
+            </div>
+
+            <div style={{ marginLeft: "auto", fontSize: 13, color: "var(--text-muted)" }}>
+              Showing <strong style={{ color: "var(--text)" }}>{filtered.length}</strong> of {SUBJECTS.length} subjects
             </div>
           </div>
         </div>

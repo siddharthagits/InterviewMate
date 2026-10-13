@@ -1842,6 +1842,26 @@ def _dedupe_mcqs(mcqs):
     return unique
 
 
+def _randomize_answer_order(question):
+    opts = question.get("opts") if isinstance(question, dict) else None
+    if not isinstance(opts, list) or len(opts) < 2:
+        return question
+
+    correct_index = question.get("c", 0)
+    try:
+        correct_index = int(correct_index)
+    except (TypeError, ValueError):
+        correct_index = 0
+    if correct_index < 0 or correct_index >= len(opts):
+        correct_index = 0
+
+    order = list(range(len(opts)))
+    random.shuffle(order)
+    question["opts"] = [opts[i] for i in order]
+    question["c"] = order.index(correct_index)
+    return question
+
+
 def _build_fallback(data):
     mcq_bank = _get_mcq_bank(data.language)
     diff = data.difficulty if data.difficulty in mcq_bank else "Medium"
@@ -1874,6 +1894,7 @@ def _build_fallback(data):
     questions = []
     qid = 1
     for m in mcqs:
+        m = _randomize_answer_order(m)
         ans = m["opts"][m["c"]]
         questions.append({"id":qid,"type":"mcq","question":m["q"],"options":m["opts"],"correct":m["c"], "explanation": f"The correct answer is '{ans}'."})
         qid += 1
@@ -1881,6 +1902,7 @@ def _build_fallback(data):
         questions.append({"id":qid,"type":"text","question":t.format(role=data.role, language=data.language), "explanation": "A strong answer should include clear structure, relevant examples, and demonstrate deep understanding of the core concepts."})
         qid += 1
     for co in codes:
+        co = _randomize_answer_order(co)
         ans = co["opts"][co["c"]]
         questions.append({"id":qid,"type":"code","question":co["q"],"code":co["code"],"options":co["opts"],"correct":co["c"], "explanation": f"When executing this code, the exact output will be '{ans}'."})
         qid += 1

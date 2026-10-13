@@ -1456,9 +1456,9 @@ body[data-theme="light"] select option {
   gap: 12px;
   padding: 9px 12px;
   border-radius: 11px;
-  color: var(--text-muted);
+  color: var(--text-dim);
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   transition: all 0.2s ease;
   position: relative;
@@ -2025,7 +2025,7 @@ body[data-theme="light"] .sidebar-edge-toggle:hover {
 }
 
 body[data-theme="light"] .sidebar-link {
-  color: #334155;
+  color: #1e293b;
   font-weight: 600;
 }
 body[data-theme="light"] .sidebar-link:hover {

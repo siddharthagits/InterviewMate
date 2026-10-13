@@ -12,7 +12,7 @@ export const SUBJECTS = [
     color: "var(--accent)",
     gradient: "var(--accent-gradient)",
     description: "Arrays, linked lists, trees, graphs, sorting, searching, dynamic programming and more.",
-    topics: ["Arrays", "Linked Lists", "Trees", "Graphs", "Sorting", "Searching", "DP", "Recursion"],
+    topics: ["Arrays", "Linked Lists", "Trees", "Graphs", "Sorting", "Searching", "DP", "Recursion", "Heaps", "Tries", "Backtracking", "Greedy", "Sliding Window", "Two Pointers"],
     difficulty: "Medium–Hard",
   },
   {
@@ -23,7 +23,7 @@ export const SUBJECTS = [
     color: "var(--accent)",
     gradient: "var(--accent-gradient)",
     description: "SQL, normalization, transactions, indexing, ER models, ACID properties.",
-    topics: ["SQL", "Normalization", "Transactions", "Indexing", "ER Model", "ACID", "Joins"],
+    topics: ["SQL", "Normalization", "Transactions", "Indexing", "ER Model", "ACID", "Joins", "Views", "Stored Procedures", "NoSQL", "Sharding", "Replication"],
     difficulty: "Medium",
   },
   {
@@ -34,7 +34,7 @@ export const SUBJECTS = [
     color: "var(--accent)",
     gradient: "var(--accent-gradient)",
     description: "Processes, threads, scheduling, memory management, deadlocks, file systems.",
-    topics: ["Processes", "Threads", "Scheduling", "Memory Management", "Deadlocks", "File Systems"],
+    topics: ["Processes", "Threads", "Scheduling", "Memory Management", "Deadlocks", "File Systems", "Semaphores", "Virtual Memory", "Paging", "Interrupts", "System Calls"],
     difficulty: "Medium",
   },
   {
@@ -45,7 +45,7 @@ export const SUBJECTS = [
     color: "var(--accent)",
     gradient: "var(--accent-gradient)",
     description: "Scalability, load balancing, caching, databases, microservices, distributed systems.",
-    topics: ["Scalability", "Load Balancing", "Caching", "Microservices", "CAP Theorem", "Databases"],
+    topics: ["Scalability", "Load Balancing", "Caching", "Microservices", "CAP Theorem", "Databases", "Message Queues", "CDN", "API Design", "Rate Limiting", "Consistent Hashing"],
     difficulty: "Hard",
   },
   {
@@ -56,7 +56,7 @@ export const SUBJECTS = [
     color: "var(--accent)",
     gradient: "var(--accent-gradient)",
     description: "SDLC, design patterns, Agile, testing, UML, software metrics.",
-    topics: ["SDLC", "Design Patterns", "Agile", "Testing", "UML", "Metrics", "SOLID"],
+    topics: ["SDLC", "Design Patterns", "Agile", "Testing", "UML", "Metrics", "SOLID", "CI/CD", "Code Review", "Version Control", "Refactoring"],
     difficulty: "Easy–Medium",
   },
   {
@@ -67,7 +67,7 @@ export const SUBJECTS = [
     color: "var(--accent)",
     gradient: "var(--accent-gradient)",
     description: "Supervised/unsupervised learning, neural networks, model evaluation, deep learning fundamentals.",
-    topics: ["Supervised Learning", "Unsupervised Learning", "Neural Networks", "Evaluation", "Regression", "Classification"],
+    topics: ["Supervised Learning", "Unsupervised Learning", "Neural Networks", "Evaluation", "Regression", "Classification", "CNNs", "RNNs", "Transformers", "Feature Engineering", "Cross-Validation"],
     difficulty: "Medium–Hard",
   },
   {
@@ -78,7 +78,7 @@ export const SUBJECTS = [
     color: "var(--accent)",
     gradient: "var(--accent-gradient)",
     description: "OSI model, TCP/IP, HTTP, DNS, routing, subnetting, network security.",
-    topics: ["OSI Model", "TCP/IP", "HTTP/HTTPS", "DNS", "Routing", "Subnetting", "Security"],
+    topics: ["OSI Model", "TCP/IP", "HTTP/HTTPS", "DNS", "Routing", "Subnetting", "Security", "TCP Handshake", "NAT", "VPN", "Firewalls", "CDN", "ARP"],
     difficulty: "Medium",
   },
   {
@@ -89,8 +89,63 @@ export const SUBJECTS = [
     color: "var(--accent)",
     gradient: "var(--accent-gradient)",
     description: "Classes, objects, inheritance, polymorphism, encapsulation, abstraction, design principles.",
-    topics: ["Classes & Objects", "Inheritance", "Polymorphism", "Encapsulation", "Abstraction", "SOLID", "Design Patterns"],
+    topics: ["Classes & Objects", "Inheritance", "Polymorphism", "Encapsulation", "Abstraction", "SOLID", "Design Patterns", "Composition", "Interfaces", "Singleton", "Factory", "Observer"],
     difficulty: "Easy–Medium",
+  },
+  {
+    id: "webdev",
+    name: "Web Development",
+    shortName: "Web Dev",
+    icon: "globe",
+    color: "var(--accent)",
+    gradient: "var(--accent-gradient)",
+    description: "HTML, CSS, JavaScript, React, REST APIs, browser rendering, web performance and security.",
+    topics: ["HTML5", "CSS3", "JavaScript", "React", "REST APIs", "Browser Rendering", "Performance", "Web Security", "DOM", "CORS", "Cookies & Sessions", "Webpack"],
+    difficulty: "Easy–Medium",
+  },
+  {
+    id: "java",
+    name: "Java Programming",
+    shortName: "Java",
+    icon: "code",
+    color: "var(--accent)",
+    gradient: "var(--accent-gradient)",
+    description: "Core Java, JVM internals, collections, multithreading, generics, streams and Spring fundamentals.",
+    topics: ["JVM", "Collections", "Generics", "Multithreading", "Streams", "Exception Handling", "Garbage Collection", "Interfaces", "Lambda", "Spring Basics", "JDBC"],
+    difficulty: "Medium",
+  },
+  {
+    id: "python",
+    name: "Python Programming",
+    shortName: "Python",
+    icon: "code",
+    color: "var(--accent)",
+    gradient: "var(--accent-gradient)",
+    description: "Python fundamentals, OOP, decorators, generators, comprehensions, and popular libraries.",
+    topics: ["Basics", "OOP", "Decorators", "Generators", "List Comprehensions", "Exception Handling", "File I/O", "Modules", "NumPy/Pandas", "Testing", "Asyncio"],
+    difficulty: "Easy–Medium",
+  },
+  {
+    id: "cloud",
+    name: "Cloud Computing",
+    shortName: "Cloud",
+    icon: "layers",
+    color: "var(--accent)",
+    gradient: "var(--accent-gradient)",
+    description: "AWS, Azure, GCP fundamentals, cloud architecture, serverless, containers and DevOps practices.",
+    topics: ["IaaS/PaaS/SaaS", "AWS Core", "Serverless", "Containers", "Kubernetes", "DevOps", "CI/CD", "Auto Scaling", "Storage", "IAM", "Monitoring"],
+    difficulty: "Medium",
+  },
+  {
+    id: "cybersecurity",
+    name: "Cybersecurity",
+    shortName: "Security",
+    icon: "shield",
+    color: "var(--accent)",
+    gradient: "var(--accent-gradient)",
+    description: "Cryptography, network security, OWASP Top 10, authentication, and penetration testing basics.",
+    topics: ["Cryptography", "OWASP Top 10", "Authentication", "SQL Injection", "XSS", "CSRF", "Encryption", "Firewalls", "Hashing", "Certificates", "Penetration Testing"],
+    difficulty: "Medium–Hard",
   },
 ];
 
@@ -313,6 +368,721 @@ export const QUESTIONS = {
     { id: "oop_11", q: "What is a constructor?", options: ["A method that destroys an object", "A special method called when an object is created, used to initialize the object's state", "A static method of a class", "A method that copies an object"], correct: 1, explanation: "A constructor is a special method with the same name as the class, called automatically when an object is instantiated, used to initialize its attributes." },
     { id: "oop_12", q: "What is the 'this' keyword?", options: ["A reference to the parent class", "A reference to the current object instance within a class method", "A static class reference", "A reference to the base class"], correct: 1, explanation: "'this' refers to the current object instance, used to access instance variables/methods and distinguish between class fields and parameters with the same name." },
   ],
+
+  // ── WEB DEV ─────────────────────────────────────────────────────────────
+  webdev: [
+    {
+      id: "webdev_01",
+      q: "What does semantic HTML mean?",
+      options: [
+        "Using tags that convey meaning about the content rather than just presentation",
+        "Writing HTML code strictly using CSS stylesheets",
+        "Using only <div> and <span> elements for universal styling",
+        "Converting HTML elements into XML tags automatically"
+      ],
+      correct: 0,
+      explanation: "Semantic HTML uses elements like <article>, <nav>, <header>, and <main> to clearly describe their meaning to both the browser and developer, improving accessibility and SEO."
+    },
+    {
+      id: "webdev_02",
+      q: "In the CSS box model, which property creates space outside the border of an element?",
+      options: ["Padding", "Margin", "Border-spacing", "Outline"],
+      correct: 1,
+      explanation: "Margin provides clearance around the outside of an element's border, separating it from adjacent elements."
+    },
+    {
+      id: "webdev_03",
+      q: "What is the primary difference between CSS Flexbox and CSS Grid?",
+      options: [
+        "Flexbox is two-dimensional (rows & columns), while Grid is one-dimensional",
+        "Flexbox is one-dimensional (row or column), while Grid is two-dimensional (rows & columns)",
+        "Flexbox works only on inline elements, while Grid works only on block elements",
+        "Flexbox is deprecated in modern CSS specifications"
+      ],
+      correct: 1,
+      explanation: "Flexbox is designed for one-dimensional layouts along a single axis (row or column), whereas CSS Grid is designed for complex two-dimensional layouts across rows and columns simultaneously."
+    },
+    {
+      id: "webdev_04",
+      q: "What is a closure in JavaScript?",
+      options: [
+        "A function bundled with references to its surrounding lexical state (lexical environment)",
+        "A callback function that automatically executes when the page unloads",
+        "A method to terminate an asynchronous Promise immediately",
+        "A loop construct that prevents variable mutation"
+      ],
+      correct: 0,
+      explanation: "A closure gives a function access to an outer function's scope from an inner function, persisting access even after the outer function has finished executing."
+    },
+    {
+      id: "webdev_05",
+      q: "In the JavaScript Event Loop, which queue takes precedence for execution after the current call stack clears?",
+      options: ["Task/Macrotask Queue", "Microtask Queue (Promises, queueMicrotask)", "Animation Frame Queue", "Timer Queue"],
+      correct: 1,
+      explanation: "Microtasks (e.g., Promise callbacks, MutationObserver) are processed immediately after the call stack empties and before the event loop pulls the next macrotask (setTimeout, setInterval)."
+    },
+    {
+      id: "webdev_06",
+      q: "What is the purpose of the Virtual DOM in React?",
+      options: [
+        "To bypass browser security restrictions for cross-origin iframes",
+        "To compute minimal real DOM mutations through a lightweight memory diffing algorithm",
+        "To compile JSX directly into native C++ machine code",
+        "To manage server-side database connections inside React components"
+      ],
+      correct: 1,
+      explanation: "React maintains a lightweight in-memory representation of the DOM. When state changes, it diffs the Virtual DOM against the previous version (reconciliation) and batches updates to minimize costly real DOM operations."
+    },
+    {
+      id: "webdev_07",
+      q: "Why should you return a cleanup function from a React useEffect hook?",
+      options: [
+        "To reset the component's state to its initial value before unmounting",
+        "To clean up timers, subscriptions, or event listeners to prevent memory leaks",
+        "To force a synchronous re-render before the next browser paint",
+        "To cancel pending HTTP requests sent by the browser window"
+      ],
+      correct: 1,
+      explanation: "Returning a function from useEffect executes when the component unmounts or before re-running the effect on dependency change, allowing cleanup of event listeners, intervals, and open sockets."
+    },
+    {
+      id: "webdev_08",
+      q: "What mechanism causes a CORS (Cross-Origin Resource Sharing) error in browsers?",
+      options: [
+        "The server rejecting requests due to high CPU load",
+        "The browser's Same-Origin Policy blocking cross-origin responses lacking valid access headers",
+        "An invalid TLS certificate on the client machine",
+        "An expired HTTP session cookie sent from localhost"
+      ],
+      correct: 1,
+      explanation: "Browsers enforce the Same-Origin Policy for security. When a web client requests resources from a different origin, the server must supply appropriate Access-Control-Allow-Origin headers or the browser blocks the response."
+    },
+    {
+      id: "webdev_09",
+      q: "How does localStorage differ from sessionStorage in web browsers?",
+      options: [
+        "localStorage data persists until explicitly cleared, while sessionStorage is cleared when the tab closes",
+        "localStorage is stored on the server, while sessionStorage is stored on the client",
+        "localStorage capacity is limited to 4KB, while sessionStorage allows up to 50MB",
+        "sessionStorage encrypts all stored keys with AES-256 automatically"
+      ],
+      correct: 0,
+      explanation: "localStorage persists data across browser sessions and tab restarts until programmatically deleted or cleared by the user. sessionStorage data survives page reloads but is wiped as soon as the tab or browser window is closed."
+    },
+    {
+      id: "webdev_10",
+      q: "What is the Critical Rendering Path in web performance?",
+      options: [
+        "The sequence of steps a browser takes to convert HTML, CSS, and JS into actual screen pixels",
+        "The routing path an HTTP packet traverses across DNS servers",
+        "The build pipeline used by bundlers like Vite and Webpack to transpile code",
+        "The encryption handshake route between client and reverse proxy"
+      ],
+      correct: 0,
+      explanation: "The Critical Rendering Path encompasses DOM tree construction, CSSOM creation, Render Tree synthesis, Layout calculation (reflow), and Painting pixels onto the screen."
+    },
+    {
+      id: "webdev_11",
+      q: "What is event bubbling in JavaScript?",
+      options: [
+        "An event traveling down from the document root to the target element",
+        "An event propagating upwards through the DOM hierarchy from the target element to ancestor elements",
+        "An infinite loop caused by recursive event listeners",
+        "The browser creating multiple background threads to process clicks"
+      ],
+      correct: 1,
+      explanation: "During event bubbling, once an event fires on a target element, it bubbles upwards through its parent and ancestor elements up to the document root unless event.stopPropagation() is called."
+    },
+    {
+      id: "webdev_12",
+      q: "What is the purpose of HTTP 'SameSite' attribute on cookies?",
+      options: [
+        "To prevent cookies from being sent in cross-site requests, mitigating CSRF attacks",
+        "To restrict cookies strictly to HTTPS connections",
+        "To compress cookie payloads before transmitting over HTTP/2",
+        "To automatically synchronize cookies across multiple subdomains"
+      ],
+      correct: 0,
+      explanation: "The SameSite cookie attribute (Strict, Lax, None) controls whether cookies are sent with cross-site requests, providing robust first-line protection against Cross-Site Request Forgery (CSRF)."
+    }
+  ],
+
+  // ── JAVA ─────────────────────────────────────────────────────────────────
+  java: [
+    {
+      id: "java_01",
+      q: "Where are objects dynamically allocated in the Java Virtual Machine (JVM)?",
+      options: ["Stack Memory", "Heap Memory", "Method Area / Metaspace", "Program Counter (PC) Register"],
+      correct: 1,
+      explanation: "All Java class instances and arrays are allocated on the Heap. Stack memory only holds primitive local variables and references pointing to heap objects."
+    },
+    {
+      id: "java_02",
+      q: "What is the difference between '==' and '.equals()' when comparing objects in Java?",
+      options: [
+        "'==' compares memory reference addresses, while '.equals()' tests logical equality (if overridden)",
+        "'==' compares object contents, while '.equals()' compares memory locations",
+        "There is no difference; both perform deep equality checks",
+        "'.equals()' only works on primitive types, while '==' is for reference types"
+      ],
+      correct: 0,
+      explanation: "'==' checks reference identity (whether both variables point to the exact same memory address), whereas '.equals()' can be overridden to compare field-level semantic equality (as in String and Integer)."
+    },
+    {
+      id: "java_03",
+      q: "How does a standard java.util.HashMap resolve hash collisions internally in Java 8+?",
+      options: [
+        "Open addressing with quadratic probing",
+        "Separate chaining using linked lists that convert to balanced red-black trees when a bucket exceeds 8 nodes",
+        "Overwriting the previous entry with the newest value",
+        "Resizing the entire array immediately upon any collision"
+      ],
+      correct: 1,
+      explanation: "Java 8 uses separate chaining: buckets start as linked lists, and if a bucket reaches 8 elements (TREEIFY_THRESHOLD) and table capacity >= 64, it transforms into a red-black tree (TreeNode) to guarantee O(log n) worst-case performance."
+    },
+    {
+      id: "java_04",
+      q: "Which keyword in Java prevents a class from being inherited or a method from being overridden?",
+      options: ["static", "abstract", "final", "sealed"],
+      correct: 2,
+      explanation: "The 'final' keyword on a class prevents subclassing (e.g., java.lang.String is final), and on a method prevents child classes from overriding it."
+    },
+    {
+      id: "java_05",
+      q: "What is the difference between Checked and Unchecked exceptions in Java?",
+      options: [
+        "Checked exceptions inherit from RuntimeException and are optional to handle",
+        "Checked exceptions inherit from Exception (excluding RuntimeException) and must be caught or declared with 'throws'",
+        "Unchecked exceptions crash the JVM immediately, while Checked exceptions never crash",
+        "Checked exceptions only occur at compile-time during syntax validation"
+      ],
+      correct: 1,
+      explanation: "Checked exceptions (IOException, SQLException) are verified at compile time and require handling or declaring in the method signature. Unchecked exceptions (subclasses of RuntimeException) do not require mandatory handling."
+    },
+    {
+      id: "java_06",
+      q: "Why are String objects immutable in Java?",
+      options: [
+        "For security, thread-safety, caching hashcodes, and String Constant Pool optimization",
+        "Because Java does not support pointers or dynamic memory modification",
+        "To prevent Garbage Collection from sweeping unused character arrays",
+        "Because modern 64-bit operating systems enforce read-only strings"
+      ],
+      correct: 0,
+      explanation: "Immutability allows safe sharing across multiple threads without synchronization, enables String Pool memory reuse, guarantees stable hashCodes for Map keys, and safeguards security parameters like file paths and network connections."
+    },
+    {
+      id: "java_07",
+      q: "What does the 'volatile' keyword guarantee in Java multi-threading?",
+      options: [
+        "Mutual exclusion and atomic block execution like synchronized",
+        "Visibility of variable updates across threads (reads/writes go directly to main memory) and prevents instruction reordering",
+        "Automatic locking of the surrounding method until thread completion",
+        "Thread termination if the variable value changes"
+      ],
+      correct: 1,
+      explanation: "Volatile ensures that writes to a variable are immediately visible to all other threads by bypassing CPU thread caches, and prevents compiler instruction reordering (happens-before relationship), but does NOT guarantee atomicity for compound operations like count++."
+    },
+    {
+      id: "java_08",
+      q: "In Java 8+, how can an interface provide a concrete method implementation?",
+      options: [
+        "Interfaces cannot contain method implementations under any circumstances",
+        "Using the 'default' or 'static' modifier keywords",
+        "By declaring the method private and abstract",
+        "By implementing an abstract class inside the interface body"
+      ],
+      correct: 1,
+      explanation: "Java 8 introduced default and static methods in interfaces, allowing API designers to add new capabilities to existing interfaces without breaking backwards compatibility with existing implementing classes."
+    },
+    {
+      id: "java_09",
+      q: "What is the purpose of the Java Garbage Collector (GC)?",
+      options: [
+        "To terminate background daemon threads that exceed CPU quotas",
+        "To automatically reclaim memory occupied by objects that are no longer reachable by any active thread",
+        "To compress compiled .class files into executable bytecode archives",
+        "To defragment CPU cache lines during context switches"
+      ],
+      correct: 1,
+      explanation: "Java Garbage Collection automatically identifies and deallocates memory occupied by unreachable heap objects (via mark-and-sweep or generational algorithms), eliminating manual free() operations and memory leaks."
+    },
+    {
+      id: "java_10",
+      q: "What is Inversion of Control (IoC) in the Spring Framework?",
+      options: [
+        "Reversing the flow of HTTP request routing in controllers",
+        "Transferring the control of object creation and dependency management from the program code to the Spring container",
+        "Allowing child classes to override private parent properties",
+        "Compiling Java code backwards into C++ source files"
+      ],
+      correct: 1,
+      explanation: "IoC is a software design principle where the control of object instantiation, configuration, and lifecycle is inverted: instead of classes manually creating their dependencies using 'new', the framework container injects them."
+    },
+    {
+      id: "java_11",
+      q: "What is Type Erasure in Java Generics?",
+      options: [
+        "The JVM enforcing strict runtime casting on all object types",
+        "The compiler replacing generic type parameters with their bounds (or Object) during compilation, omitting type args in bytecode",
+        "Deleting unused variables during code compilation to save disk space",
+        "Converting primitive types to their wrapper classes at runtime"
+      ],
+      correct: 1,
+      explanation: "Java Generics use Type Erasure for backwards compatibility: the compiler checks type safety during compilation and then strips out generic type arguments, replacing them with raw types and inserting explicit casts where needed."
+    },
+    {
+      id: "java_12",
+      q: "What is the difference between ArrayList and LinkedList in Java?",
+      options: [
+        "ArrayList provides O(1) random access via contiguous array indexing, while LinkedList offers O(1) node insertion/deletion once the position is located",
+        "ArrayList is synchronized and thread-safe, while LinkedList is not",
+        "LinkedList requires less memory overhead per element than ArrayList",
+        "ArrayList cannot store null values, whereas LinkedList can"
+      ],
+      correct: 0,
+      explanation: "ArrayList is backed by a dynamic resizing array providing O(1) indexed lookup. LinkedList is a doubly-linked list with O(n) indexed lookup, but O(1) head/tail insertions and no continuous resizing overhead."
+    }
+  ],
+
+  // ── PYTHON ───────────────────────────────────────────────────────────────
+  python: [
+    {
+      id: "python_01",
+      q: "What is the Global Interpreter Lock (GIL) in CPython?",
+      options: [
+        "A mutex that prevents multiple native OS threads from executing Python bytecodes concurrently in a single process",
+        "A security sandbox preventing scripts from accessing disk files",
+        "A compiler optimization tool that speeds up mathematical loops",
+        "A deadlock detection algorithm built into Python's threading library"
+      ],
+      correct: 0,
+      explanation: "The GIL is a mutex in CPython that ensures only one native thread runs Python bytecode at a time, protecting CPython memory management and reference counts from race conditions, but limiting multi-core CPU bound performance in single-process multithreading."
+    },
+    {
+      id: "python_02",
+      q: "What is the primary difference between a Python list and a tuple?",
+      options: [
+        "Lists are mutable and can be modified after creation, while tuples are immutable",
+        "Tuples can hold heterogenous elements, while lists only accept homogenous types",
+        "Lists use parenthesis (), while tuples use square brackets []",
+        "Tuples are stored on disk, while lists reside in RAM"
+      ],
+      correct: 0,
+      explanation: "Lists are mutable (elements can be added, deleted, or reassigned in-place), whereas tuples are immutable, memory-efficient, hashable (making them eligible as dictionary keys), and faster to instantiate."
+    },
+    {
+      id: "python_03",
+      q: "How does Python handle memory management and object deallocation?",
+      options: [
+        "Purely manual memory allocation using malloc and free pointers",
+        "Reference counting as the primary mechanism, supplemented by a cyclic garbage collector to detect reference cycles",
+        "A generational mark-sweep engine with no reference counters",
+        "Delegating memory management completely to the underlying OS kernel"
+      ],
+      correct: 1,
+      explanation: "Python increments and decrements reference counters for every object. When a reference count drops to zero, memory is freed immediately. A cyclic garbage collector periodically tracks and frees circular reference structures that reference counting cannot clear."
+    },
+    {
+      id: "python_04",
+      q: "What does the 'yield' keyword do in a Python function?",
+      options: [
+        "Terminates the function and returns an exit code to the operating system",
+        "Turns the function into a generator, pausing execution and returning a value to the caller while preserving local state",
+        "Relinquishes CPU execution time to other threads in the OS scheduler",
+        "Throws an unhandled GeneratorExit exception"
+      ],
+      correct: 1,
+      explanation: "'yield' produces a value from a generator function and freezes the function's execution frame. The next call to next() resumes execution immediately after the yield statement, enabling lazy streaming evaluation."
+    },
+    {
+      id: "python_05",
+      q: "What is the difference between 'is' and '==' in Python?",
+      options: [
+        "'is' checks identity (same memory address via id()), while '==' checks equality of values",
+        "'is' compares string values, while '==' compares numeric values",
+        "'is' is used for variable assignment, while '==' is comparison",
+        "They are completely interchangeable syntactical aliases"
+      ],
+      correct: 0,
+      explanation: "'is' checks whether two variables refer to the identical object in memory (id(a) == id(b)), while '==' invokes the __eq__() dunder method to test whether the values are logically equal."
+    },
+    {
+      id: "python_06",
+      q: "What is a Python decorator?",
+      options: [
+        "A graphical styling widget in Tkinter",
+        "A function that accepts another function as an argument, extends or alters its behavior, and returns a function",
+        "A syntax sugar for declaring private class attributes",
+        "A background daemon thread running in parallel with scripts"
+      ],
+      correct: 1,
+      explanation: "Decorators are callable objects that wrap around another function or method, executing pre- or post-processing logic (such as authentication, timing, logging, or caching) without altering the target function's code directly."
+    },
+    {
+      id: "python_07",
+      q: "What are *args and **kwargs in Python function definitions?",
+      options: [
+        "*args accepts arbitrary positional arguments as a tuple; **kwargs accepts arbitrary keyword arguments as a dictionary",
+        "*args accepts keyword arguments; **kwargs accepts positional pointers",
+        "*args indicates required arguments; **kwargs indicates optional arguments",
+        "*args is for numeric values; **kwargs is for strings"
+      ],
+      correct: 0,
+      explanation: "*args collects excess positional parameters passed to a function into a tuple, while **kwargs collects extra keyword/named parameters into a key-value dictionary."
+    },
+    {
+      id: "python_08",
+      q: "What happens when using the 'with' statement in Python?",
+      options: [
+        "It invokes a Context Manager, calling __enter__() upon entering the block and guaranteed __exit__() when leaving",
+        "It runs the enclosed block asynchronously in a separate sub-process",
+        "It imports all functions from the specified module into global namespace",
+        "It suppresses all runtime exceptions inside the block silently"
+      ],
+      correct: 0,
+      explanation: "The 'with' statement simplifies resource management (file streams, locks, database connections) by invoking a context manager's __enter__() and ensuring cleanup via __exit__() even if exceptions occur."
+    },
+    {
+      id: "python_09",
+      q: "What is a list comprehension in Python?",
+      options: [
+        "A concise, readable syntax for creating new lists based on existing iterables: [expr for item in iterable if cond]",
+        "A built-in diagnostic profiler that monitors list memory consumption",
+        "A compression algorithm reducing list size on disk",
+        "A type hinting system for homogeneous arrays"
+      ],
+      correct: 0,
+      explanation: "List comprehensions offer a compact, expressive syntax for mapping and filtering iterable elements into a new list, often running faster than manual for-loops due to C-level bytecode optimization."
+    },
+    {
+      id: "python_010",
+      q: "What is the difference between __init__ and __new__ in Python classes?",
+      options: [
+        "__new__ is the constructor that creates and returns the new instance; __init__ is the initializer that configures attributes",
+        "__init__ allocates memory, while __new__ runs garbage collection",
+        "__new__ is used only for subclassing, while __init__ is for parent classes",
+        "There is no difference; __new__ is an older synonym for __init__"
+      ],
+      correct: 0,
+      explanation: "__new__ is a static method that constructs and returns the fresh instance object, whereas __init__ initializes the already-created instance with state attributes."
+    },
+    {
+      id: "python_011",
+      q: "How does Python handle pass-by-value vs pass-by-reference?",
+      options: [
+        "Python is strictly pass-by-value for all types",
+        "Python uses 'call-by-object-reference' (or pass-by-assignment): object references are passed by value",
+        "Python passes primitives by value and classes by pointers",
+        "Python uses pass-by-name like ALGOL"
+      ],
+      correct: 1,
+      explanation: "In Python, arguments are passed by assignment: the function receives a copy of the object reference. Mutating a mutable object (like a list) modifies the original, but reassigning the variable creates a local reference."
+    },
+    {
+      id: "python_012",
+      q: "What is asyncio in Python primarily designed for?",
+      options: [
+        "Writing single-threaded concurrent code using async/await syntax, tailored for I/O-bound operations",
+        "Parallelizing heavy CPU matrix multiplications across all available CPU cores",
+        "Replacing the operating system's kernel scheduler",
+        "Automating machine learning model training on GPUs"
+      ],
+      correct: 0,
+      explanation: "asyncio uses an event loop with coroutines to achieve cooperative multitasking, making it exceptionally fast and scalable for concurrent network sockets and I/O-bound workloads without multi-threading overhead."
+    }
+  ],
+
+  // ── CLOUD COMPUTING ──────────────────────────────────────────────────────
+  cloud: [
+    {
+      id: "cloud_01",
+      q: "What are the three primary cloud service models according to NIST?",
+      options: [
+        "IaaS (Infrastructure as a Service), PaaS (Platform as a Service), SaaS (Software as a Service)",
+        "Public, Private, and Hybrid Cloud",
+        "Compute, Storage, and Networking",
+        "Virtualization, Containerization, and Serverless"
+      ],
+      correct: 0,
+      explanation: "The core NIST service models are IaaS (raw virtual machines, storage, networks), PaaS (managed application runtimes and databases), and SaaS (ready-to-use end-user software applications over the internet)."
+    },
+    {
+      id: "cloud_02",
+      q: "What is the primary difference between horizontal scaling and vertical scaling?",
+      options: [
+        "Horizontal scaling adds more machine nodes (scale out); vertical scaling increases CPU/RAM on existing machines (scale up)",
+        "Horizontal scaling upgrades hardware, while vertical scaling distributes network cables",
+        "Vertical scaling provides higher redundancy than horizontal scaling",
+        "Horizontal scaling is strictly for databases; vertical scaling is strictly for web servers"
+      ],
+      correct: 0,
+      explanation: "Horizontal scaling (scaling out) adds more server instances to distribute load, providing high availability. Vertical scaling (scaling up) increases the hardware capacity (CPU, memory, storage) of a single server, which hits physical limits."
+    },
+    {
+      id: "cloud_03",
+      q: "What defines Serverless computing (such as AWS Lambda or Google Cloud Functions)?",
+      options: [
+        "Applications execute with zero physical servers existing anywhere in the world",
+        "Cloud providers dynamically manage server provisioning, patching, and scaling; users only pay for execution time",
+        "Servers run permanently without operating systems",
+        "Applications that operate solely client-side inside user web browsers"
+      ],
+      correct: 1,
+      explanation: "In Serverless computing, the cloud provider manages infrastructure provisioning, scaling, and maintenance. Applications run in ephemeral, event-triggered containers, and users are billed strictly for active CPU time and request count."
+    },
+    {
+      id: "cloud_04",
+      q: "What is the difference between a Container (e.g. Docker) and a Virtual Machine (VM)?",
+      options: [
+        "Containers share the host operating system kernel and are lightweight; VMs run a full guest OS on a hypervisor",
+        "VMs share the host kernel, while containers include their own virtual hardware BIOS",
+        "Containers can only run on Linux, while VMs run on any operating system",
+        "VMs spin up in milliseconds, while containers require minutes to boot"
+      ],
+      correct: 0,
+      explanation: "VMs virtualize hardware via a hypervisor (Type 1 or 2) and execute a complete guest OS with high overhead. Containers package app dependencies and share the underlying host OS kernel, booting in seconds with minimal footprint."
+    },
+    {
+      id: "cloud_05",
+      q: "In Kubernetes, what is the smallest deployable computing unit?",
+      options: ["Cluster", "Node", "Pod", "Deployment"],
+      correct: 2,
+      explanation: "A Pod represents the smallest basic unit of deployment in Kubernetes. A Pod encapsulates one or more co-located containers, shared storage volumes, and a single IP address."
+    },
+    {
+      id: "cloud_06",
+      q: "What is an AWS Virtual Private Cloud (VPC)?",
+      options: [
+        "A logically isolated virtual network dedicated to an AWS account, resembling a traditional corporate data center",
+        "A private physical server rack rented exclusively to one customer",
+        "An encrypted file storage drive mounted across multiple availability zones",
+        "A global content delivery network for static assets"
+      ],
+      correct: 0,
+      explanation: "A VPC provides a logically isolated private network within AWS where users can define subnets, configure route tables, internet gateways, and security groups to control network traffic."
+    },
+    {
+      id: "cloud_07",
+      q: "What is Infrastructure as Code (IaC) and what tool is widely used for it?",
+      options: [
+        "Writing operating system kernels in C++; GCC",
+        "Managing and provisioning cloud resources via machine-readable configuration files; Terraform / CloudFormation",
+        "Compiling backend code directly onto bare-metal chips; Jenkins",
+        "Storing source code repositories inside cloud object stores; GitHub"
+      ],
+      correct: 1,
+      explanation: "IaC enables declarative or imperative definition and versioning of cloud infrastructure using code (e.g., Terraform HCL, AWS CloudFormation, Pulumi), ensuring reproducible and automated deployments."
+    },
+    {
+      id: "cloud_08",
+      q: "What is the difference between RTO (Recovery Time Objective) and RPO (Recovery Point Objective)?",
+      options: [
+        "RTO is the acceptable duration of system downtime; RPO is the acceptable maximum volume of data loss measured in time",
+        "RTO measures financial loss; RPO measures employee downtime",
+        "RTO is for database backups; RPO is for load balancer failovers",
+        "RPO must always equal zero in any compliant cloud architecture"
+      ],
+      correct: 0,
+      explanation: "RTO defines how quickly services must be restored after a disaster. RPO defines the maximum tolerable age of data lost due to a disaster (e.g., losing at most 15 minutes of transactional data)."
+    },
+    {
+      id: "cloud_09",
+      q: "What does the Principle of Least Privilege mandate in cloud IAM (Identity & Access Management)?",
+      options: [
+        "Granting users and services only the minimum permissions required to perform their specific tasks",
+        "Restricting cloud console access to root administrators only",
+        "Limiting the number of IAM users that can be created in an account to ten",
+        "Requiring all IAM passwords to be changed every 24 hours"
+      ],
+      correct: 0,
+      explanation: "The Principle of Least Privilege states that identities (users, groups, roles, services) must only be granted the minimum permissions necessary to complete their duties, mitigating the blast radius of compromised credentials."
+    },
+    {
+      id: "cloud_10",
+      q: "What is an Application Load Balancer (ALB) vs a Network Load Balancer (NLB)?",
+      options: [
+        "ALB operates at Layer 7 (HTTP/HTTPS) with path-based routing; NLB operates at Layer 4 (TCP/UDP) with ultra-high throughput and low latency",
+        "ALB routes raw IP packets; NLB only handles WebSocket handshakes",
+        "ALB is hardware-based, whereas NLB is completely software-defined",
+        "NLB can inspect HTTP headers and cookies, while ALB cannot"
+      ],
+      correct: 0,
+      explanation: "ALB inspects Layer 7 application traffic, supporting host-based and path-based routing, SSL termination, and header manipulation. NLB functions at Layer 4, capable of handling millions of requests per second with microsecond latency."
+    },
+    {
+      id: "cloud_11",
+      q: "What is an AWS S3 Glacier storage tier primarily designed for?",
+      options: [
+        "High-performance low-latency web hosting",
+        "Long-term data archiving with infrequent access and lower storage cost",
+        "Real-time transactional database logging",
+        "Streaming 4K video directly to client browsers"
+      ],
+      correct: 1,
+      explanation: "AWS S3 Glacier and Glacier Deep Archive provide extremely inexpensive, durable object storage optimized for regulatory compliance and data archiving where retrieval times range from minutes to several hours."
+    },
+    {
+      id: "cloud_12",
+      q: "What is Auto-Scaling in cloud architecture?",
+      options: [
+        "Automatically resizing browser viewports for mobile devices",
+        "Dynamically adjusting the count of active compute instances based on live metrics like CPU usage or request count",
+        "Increasing subscription billing rates automatically when monthly limits are hit",
+        "Rebooting cloud servers periodically to clear cache"
+      ],
+      correct: 1,
+      explanation: "Auto-Scaling monitors application demand and automatically adds instances (scale out) during traffic surges or removes unneeded instances (scale in) during dips to optimize costs and uphold service level agreements."
+    }
+  ],
+
+  // ── CYBERSECURITY ────────────────────────────────────────────────────────
+  cybersecurity: [
+    {
+      id: "cyber_01",
+      q: "What are the three pillars of the foundational CIA Triad in information security?",
+      options: [
+        "Confidentiality, Integrity, and Availability",
+        "Cryptography, Identification, and Authentication",
+        "Certificates, Inspection, and Authorization",
+        "Compliance, Incident response, and Auditing"
+      ],
+      correct: 0,
+      explanation: "The CIA Triad constitutes the core model of security: Confidentiality (data secrecy), Integrity (preventing unauthorized alteration), and Availability (ensuring authorized users have timely access)."
+    },
+    {
+      id: "cyber_02",
+      q: "What is the difference between Symmetric and Asymmetric encryption?",
+      options: [
+        "Symmetric uses one shared secret key for encryption and decryption; Asymmetric uses a mathematically linked public and private key pair",
+        "Symmetric uses a public key; Asymmetric uses a private key only",
+        "Symmetric encryption is only used on disk drives; Asymmetric is only for internet emails",
+        "Asymmetric encryption is significantly faster than symmetric encryption"
+      ],
+      correct: 0,
+      explanation: "Symmetric algorithms (AES) use the same key for encryption and decryption, offering high speed. Asymmetric algorithms (RSA, ECC) use a public key for encryption and a private key for decryption, solving key-distribution problems."
+    },
+    {
+      id: "cyber_03",
+      q: "Why is cryptographic hashing considered a one-way function?",
+      options: [
+        "Because it is computationally infeasible to reconstruct the original input from the output digest",
+        "Because hash algorithms erase the input memory buffer immediately after execution",
+        "Because it requires an asymmetric private key to be reversed",
+        "Because the output hash length is always longer than the input string"
+      ],
+      correct: 0,
+      explanation: "Cryptographic hash functions (SHA-256) map arbitrary input to a fixed-size digest deterministically, but mathematical properties make it computationally impossible to invert the digest back to original plaintext."
+    },
+    {
+      id: "cyber_04",
+      q: "What is a SQL Injection (SQLi) attack and how is it most effectively prevented?",
+      options: [
+        "Injecting malicious SQL code into input fields; prevented by Parameterized Queries / Prepared Statements",
+        "Flooding database ports with UDP traffic; prevented by DDoS rate limits",
+        "Decrypting database credentials using rainbow tables; prevented by password complexity",
+        "Modifying database schema tables directly via root terminal; prevented by firewall rules"
+      ],
+      correct: 0,
+      explanation: "SQLi happens when untrusted user input is directly concatenated into SQL query strings. Prepared statements separate SQL query code from user data parameters, ensuring input is never executed as commands."
+    },
+    {
+      id: "cyber_05",
+      q: "What is Cross-Site Scripting (XSS)?",
+      options: [
+        "An attacker injecting malicious client-side scripts into web pages viewed by other users",
+        "Intercepting network packets between client routers and DNS servers",
+        "Forging requests using an authenticated user's session credentials",
+        "Cracking password hashes using GPU brute force"
+      ],
+      correct: 0,
+      explanation: "XSS occurs when web applications include unvalidated or unescaped user data in output HTML, causing victim browsers to execute attacker-controlled scripts that can steal session tokens or log keystrokes."
+    },
+    {
+      id: "cyber_06",
+      q: "What is Cross-Site Request Forgery (CSRF)?",
+      options: [
+        "Tricking an authenticated user's browser into sending unauthorized commands to a trusted web application",
+        "Infiltrating a web server through an open SSH port",
+        "Injecting malicious iframe overlays onto bank login portals",
+        "Intercepting plain HTTP traffic on a public Wi-Fi network"
+      ],
+      correct: 0,
+      explanation: "CSRF exploits the browser's automatic inclusion of session cookies with cross-site requests, tricking an authenticated victim into unknowingly triggering state-changing actions (e.g. money transfer, password change)."
+    },
+    {
+      id: "cyber_07",
+      q: "What purpose does a 'Salt' serve when storing password hashes?",
+      options: [
+        "It appends a unique random string to each password before hashing, defeating precomputed Rainbow Table attacks",
+        "It encrypts the hash using AES-GCM before saving to database disks",
+        "It compresses passwords so they fit into 32-character database columns",
+        "It forces users to periodically change passwords after 90 days"
+      ],
+      correct: 0,
+      explanation: "A salt ensures that even if two users choose identical passwords, their resulting hashes are completely different, nullifying precomputed rainbow tables and requiring attackers to crack each password individually."
+    },
+    {
+      id: "cyber_08",
+      q: "What does the TLS/SSL handshake establish between client and server?",
+      options: [
+        "Authenticates the server identity via digital certificates and negotiates a shared symmetric session key for encrypted communication",
+        "Verifies that the client IP address is not on a global blacklist",
+        "Performs a SQL database migration before loading the web application",
+        "Downloads browser extensions required for secure rendering"
+      ],
+      correct: 0,
+      explanation: "The TLS handshake validates the server's certificate against trusted Certificate Authorities (CAs), uses asymmetric cryptography (like ECDHE) to agree on a shared symmetric session key, and enables encrypted symmetric traffic."
+    },
+    {
+      id: "cyber_09",
+      q: "What is a Man-in-the-Middle (MitM) attack?",
+      options: [
+        "An attacker secretly intercepting and potentially altering communications between two parties who believe they are communicating directly",
+        "An insider employee tampering with database audit logs",
+        "A physical break-in into an enterprise server room",
+        "A virus that replicates across USB thumb drives"
+      ],
+      correct: 0,
+      explanation: "In a MitM attack, the perpetrator positions themselves between client and server (e.g., via ARP spoofing or rogue Wi-Fi), intercepting, eavesdropping on, or tampering with sensitive transmitted data."
+    },
+    {
+      id: "cyber_10",
+      q: "What is the core premise of the 'Zero Trust' security architecture?",
+      options: [
+        "'Never trust, always verify' — assuming breach and validating every request regardless of origin",
+        "Denying all internet access to enterprise workstation laptops",
+        "Refusing to use third-party cloud service providers",
+        "Eliminating passwords in favor of physical smartcards"
+      ],
+      correct: 0,
+      explanation: "Zero Trust eliminates traditional perimeter-based security models ('castle and moat'). It operates on the principle that threats exist both inside and outside the network, requiring continuous authentication, authorization, and micro-segmentation."
+    },
+    {
+      id: "cyber_11",
+      q: "What is a Distributed Denial of Service (DDoS) attack?",
+      options: [
+        "Overwhelming a target network, server, or service with a flood of distributed traffic from a botnet to disrupt normal availability",
+        "Cracking administrator passwords using multiple brute-force worker nodes",
+        "Injecting ransomware into multiple client hard drives simultaneously",
+        "Deleting database replication logs across distributed nodes"
+      ],
+      correct: 0,
+      explanation: "A DDoS attack leverages a compromised network of machines (botnet) to flood target systems with overwhelming traffic (volumetric, protocol, or application layer), exhausting server bandwidth and CPU to cause denial of service."
+    },
+    {
+      id: "cyber_12",
+      q: "What security control defends against Buffer Overflow exploits in compiled binary applications?",
+      options: [
+        "Stack canaries, Address Space Layout Randomization (ASLR), and Non-Executable Stack (NX bit)",
+        "Installing HTTPS SSL certificates on web gateways",
+        "Using longer passwords with special characters and symbols",
+        "Increasing virtual RAM paging file limits"
+      ],
+      correct: 0,
+      explanation: "Modern OS defenses against buffer overflows include Stack Canaries (detecting stack boundary overwrites), ASLR (randomizing memory layout of process addresses), and NX/DEP (preventing execution in data/stack memory pages)."
+    }
+  ],
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -479,6 +1249,326 @@ export const TOPICS = {
     { title: "Factory Pattern", tag: "Design Pattern", summary: "A creational design pattern providing an interface for instantiating objects without specifying their concrete classes explicitly. The Factory Method delegates object instantiation logic to subclasses, while Abstract Factory creates families of related objects, promoting loose coupling between creator and created objects. Simplifies adding new product types without modifying existing client instantiation code." },
     { title: "Observer Pattern", tag: "Design Pattern", summary: "A behavioral pattern defining a one-to-many dependency where a Subject automatically notifies all registered Observer objects of state changes. Decouples event sources from listeners, widely applied in GUI event handling, message brokers, and Model-View-Controller (MVC) reactive state management. Prevents memory leaks by ensuring observers unregister when destroyed (Lapsed Listener problem)." },
     { title: "Dependency Injection", tag: "Design", summary: "A design technique implementing Dependency Inversion by supplying (injecting) external dependencies into a class rather than allowing the class to instantiate them internally. Implemented via Constructor, Setter, or Interface injection, drastically improving unit testability by allowing easy mock object substitution. Frameworks like Spring and InversifyJS automate dependency graph assembly." },
+  ],
+
+  // ── WEB DEV TOPICS ────────────────────────────────────────────────────────
+  webdev: [
+    {
+      title: "HTML5 Semantic Elements",
+      tag: "Structure & SEO",
+      summary: "Semantic HTML establishes meaningful document structure by utilizing descriptive tags such as header, nav, main, article, section, aside, and footer rather than unsemantic generic div containers. These elements provide essential structural context to web crawlers, search engines, and assistive screen reader technologies, dramatically enhancing web accessibility (a11y) and automated indexing. Semantic elements also enforce structured document outlines, clarify layout semantics for developer handoffs, and streamline CSS selector targeting. Proper nesting prevents accessibility tree errors and guarantees compliance with WCAG standards."
+    },
+    {
+      title: "CSS Box Model & Flexbox",
+      tag: "Layout & Styling",
+      summary: "The CSS Box Model governs how every HTML element is rendered as a rectangular box comprising content, padding, border, and margin. Configuring box-sizing: border-box ensures padding and borders are factored into calculated widths, eliminating overflow anomalies. Flexbox introduces a one-dimensional layout system managing alignment, distribution, and ordering of child items along a main and cross axis. Flex properties like flex-grow, flex-shrink, and flex-basis dynamically adapt interfaces across viewport dimensions without legacy float hacks or rigid pixel coordinates."
+    },
+    {
+      title: "CSS Grid Layout",
+      tag: "Layout & Styling",
+      summary: "CSS Grid is a two-dimensional layout engine engineered to structure content across intersecting rows and columns simultaneously. By defining explicit grid tracks with fr fractional units, repeat functions, and minmax constraints, developers build complex responsive viewports with minimal CSS overhead. Grid template areas provide intuitive spatial labeling of UI zones, while auto-fit and auto-fill enable responsive wrapping without media query duplication. Grid excels at overarching page architectures, dashboard layouts, and complex asymmetric component arrangements."
+    },
+    {
+      title: "JavaScript Event Loop & Concurrency",
+      tag: "Runtime Internals",
+      summary: "JavaScript runs on a single-threaded runtime utilizing an Event Loop to orchestrate non-blocking asynchronous I/O operations. The call stack tracks active execution frames. When asynchronous tasks like timers, network requests, or DOM events resolve, their callbacks are delegated to task queues. The event loop continuously evaluates whether the call stack is vacant, prioritizing the Microtask Queue (Promise reactions, MutationObserver) before processing the Macrotask Queue (setTimeout, I/O events). Understanding this ordering prevents UI thread starvation and race conditions."
+    },
+    {
+      title: "Closures & Lexical Scope",
+      tag: "JS Fundamentals",
+      summary: "A closure represents the pairing of an inner function with its surrounding lexical scope references. In JavaScript, inner functions retain persistent access to outer variable bindings even after the enclosing outer function has completed execution and left the call stack. Closures enable private state encapsulation, currying, function factories, and memoization patterns. However, retaining unneeded variables within long-lived closures can prevent garbage collection sweeps, resulting in unintended memory leaks in single-page web applications."
+    },
+    {
+      title: "Promises & Async/Await",
+      tag: "Asynchronous JS",
+      summary: "Promises model asynchronous operations with three distinct lifecycle states: pending, fulfilled, or rejected. Chaining promises via .then() and .catch() mitigates nested callback hell, while Promise.all, Promise.race, and Promise.allSettled manage concurrent execution flows. Async/await provides syntactic sugar over native promises, enabling developers to write asynchronous code with synchronous readability, clean try/catch error boundaries, and simplified debugging stack traces across complex asynchronous distributed pipelines."
+    },
+    {
+      title: "React Virtual DOM & Reconciliation",
+      tag: "React Framework",
+      summary: "React abstracts direct browser DOM manipulation through an in-memory Virtual DOM tree representation. When component state or props change, React invokes render cycles to produce a new Virtual DOM tree and executes a heuristic O(n) diffing algorithm called reconciliation. Fiber architecture allows React to split reconciliation into interruptible chunks, prioritizing urgent user inputs over background rendering. React batches mutations into minimal real DOM updates, drastically reducing costly browser layout recalculations and repaints."
+    },
+    {
+      title: "React Hooks Architecture",
+      tag: "React Framework",
+      summary: "Hooks allow functional React components to harness state management and lifecycle capabilities without class declarations. Core primitives include useState for local state, useEffect for side-effect synchronization and teardown, useMemo for caching expensive computations, and useCallback for preserving reference equality of functions across re-renders. Custom hooks extract cross-cutting business logic into reusable units. Strict rules of hooks ensure deterministic hook execution order aligned with React internal fiber linked lists."
+    },
+    {
+      title: "REST APIs & Client Networking",
+      tag: "Networking & APIs",
+      summary: "Representational State Transfer (REST) is an architectural style utilizing stateless HTTP methods (GET, POST, PUT, PATCH, DELETE) to manipulate uniform resource identifiers (URIs). Web clients consume REST endpoints using the Fetch API or Axios client libraries, managing headers, JSON payload serialization, error codes, and authentication tokens. Solid client networking designs implement interceptors for token refresh, exponential backoff retries, response caching, and error toast feedback for resilient communication."
+    },
+    {
+      title: "CORS & Web Security (XSS / CSRF)",
+      tag: "Web Security",
+      summary: "Web applications must navigate browser security boundaries established by the Same-Origin Policy. Cross-Origin Resource Sharing (CORS) relies on server HTTP response headers (Access-Control-Allow-Origin) to authorize cross-domain asset requests. Web security defenses must actively neutralize Cross-Site Scripting (XSS) through automated context-aware output encoding and Content Security Policy (CSP) headers, alongside Cross-Site Request Forgery (CSRF) via SameSite cookie flags and anti-CSRF token verification."
+    },
+    {
+      title: "Critical Rendering Path & Performance",
+      tag: "Web Performance",
+      summary: "The Critical Rendering Path encompasses the sequential stages browsers execute to convert HTML, CSS, and JS into rendered pixels: parsing DOM and CSSOM, computing the Render Tree, performing Layout geometry calculations, and Painting pixels into GPU compositing layers. Optimizing web vitals (LCP, INP, CLS) requires minimizing render-blocking resources, leveraging critical inline CSS, code-splitting bundles via dynamic imports, lazy-loading offscreen imagery, and scheduling background tasks using requestIdleCallback."
+    },
+    {
+      title: "Web Storage & Client State",
+      tag: "Browser APIs",
+      summary: "Modern browsers provide client-side data persistence mechanisms tailored for varied lifecycle and capacity needs. Cookies (up to 4KB) store session tokens and transmit automatically with HTTP requests when configured with HttpOnly and Secure flags. Web Storage API supplies localStorage (persistent across browser reboots, ~5MB) and sessionStorage (scoped to active tab lifecycle). IndexedDB delivers an asynchronous, transactional NoSQL database capable of storing gigabytes of structured offline data for Progressive Web Apps."
+    }
+  ],
+
+  // ── JAVA TOPICS ──────────────────────────────────────────────────────────
+  java: [
+    {
+      title: "JVM Architecture & Memory Areas",
+      tag: "JVM Internals",
+      summary: "The Java Virtual Machine (JVM) interprets and just-in-time compiles portable bytecode into native machine instructions. Its runtime data areas consist of the Heap (shared space for dynamic object allocations), Stack (per-thread frames for local variables and method invocation contexts), Metaspace (class metadata storage in native memory), Program Counter registers, and Native Method Stacks. Understanding memory boundary separation helps diagnose memory leaks, stack overflow anomalies, and JVM OutOfMemoryError exceptions in enterprise production applications."
+    },
+    {
+      title: "Garbage Collection & Generational Heap",
+      tag: "JVM Internals",
+      summary: "Java manages heap memory through automated Garbage Collection (GC) utilizing generational hypotheses: most objects die young. The heap is segregated into Young Generation (Eden and Survivor spaces) and Old/Tenured Generation. Minor GC reclaims dead objects from Eden, promoting surviving long-lived objects to Old Generation, which is reclaimed via Major/Full GC. Production JVMs employ low-pause collectors such as G1GC, ZGC, and Shenandoah to achieve predictable low-millisecond stop-the-world pauses."
+    },
+    {
+      title: "Java Collections Framework",
+      tag: "Data Structures",
+      summary: "The java.util Collections Framework provides standardized data structures centered on List, Set, and Queue interfaces, rooted under Collection, alongside Map hierarchies. Key implementations include ArrayList (dynamic array with fast indexed access), LinkedList (doubly-linked nodes), HashSet (backed by HashMap for O(1) set operations), and TreeSet (Red-Black tree maintaining sorted order). Developers choose collections based on algorithmic complexity, memory locality, ordering guarantees, and concurrent access requirements."
+    },
+    {
+      title: "HashMap Internals & Collision Handling",
+      tag: "Data Structures",
+      summary: "Java HashMap stores key-value pairs in an array of hash buckets indexed via key.hashCode() bit spreading. Collisions are handled using separate chaining. Since Java 8, when a bucket exceeds 8 nodes and the table contains at least 64 buckets, linked lists transform into balanced Red-Black trees (TreeNode), improving worst-case search complexity from O(n) to O(log n). Resizing doubles bucket capacity when load factor (default 0.75) is surpassed, re-indexing entries across new table partitions."
+    },
+    {
+      title: "Multithreading & Concurrency Utilities",
+      tag: "Concurrency",
+      summary: "Java supports concurrent execution through native threads, synchronized locks, and the java.util.concurrent package. Advanced concurrency primitives include ReentrantLock for fine-grained locking, CountDownLatch and CyclicBarrier for synchronization barriers, and ThreadPoolExecutor for thread lifecycle reuse. The volatile keyword guarantees memory visibility across CPU cores by bypassing thread-local caches, while AtomicInteger utilizes hardware-level Compare-And-Swap (CAS) operations to achieve lock-free thread safety."
+    },
+    {
+      title: "Java Streams & Functional Programming",
+      tag: "Modern Java",
+      summary: "Java 8 introduced the Stream API and lambda expressions, enabling functional, declarative processing of sequences of elements. Streams support intermediate operations (filter, map, sorted, flatMap) that execute lazily, followed by terminal operations (collect, forEach, reduce) that trigger pipeline computation. Parallel streams utilize the ForkJoinPool to transparently split workloads across CPU cores. Streams encourage immutability and concise data transformation pipelines without mutable loop counters."
+    },
+    {
+      title: "Exception Handling Architecture",
+      tag: "Language Fundamentals",
+      summary: "Java models error conditions under the java.lang.Throwable hierarchy, divided into Errors (serious system-level failures like OutOfMemoryError) and Exceptions. Exceptions further divide into Checked Exceptions (must be declared via throws or caught, like IOException) and Unchecked RuntimeExceptions (NullPointerException, IllegalArgumentException). Robust error handling relies on try-with-resources for automatic resource closing (AutoCloseable), customized domain exceptions, and centralized exception handlers."
+    },
+    {
+      title: "Generics & Type Erasure",
+      tag: "Type System",
+      summary: "Java Generics provide compile-time type safety, eliminating explicit runtime type casting and detecting incompatible types before deployment. To maintain backward compatibility with legacy JVM bytecode, Java employs Type Erasure: the compiler validates generic types and then strips type parameters, replacing them with raw bounds (or Object) while inserting necessary casts. Wildcards (? extends T, ? super T) enforce PECS (Producer Extends, Consumer Super) guidelines for flexible API design."
+    },
+    {
+      title: "String Pool & Immutability",
+      tag: "Language Fundamentals",
+      summary: "Strings in Java are immutable; their internal character data cannot be modified after instantiation. String literals reside in the String Constant Pool in Metaspace/Heap, allowing identical literals to share memory references. Immutability guarantees thread safety without synchronization locks, safe usage as Map keys through cached hash codes, and security when passing sensitive parameters. String concatenation in loops should utilize StringBuilder to avoid generating unnecessary intermediate heap garbage."
+    },
+    {
+      title: "Spring Core, IoC & Dependency Injection",
+      tag: "Enterprise Java",
+      summary: "Spring Framework revolutionizes enterprise application design via Inversion of Control (IoC) and Dependency Injection (DI). The Spring IoC container oversees the lifecycle, configuration, and dependency graphs of application beans defined via annotations (@Component, @Service, @Autowired). Constructor injection enforces immutability and simplifies unit testing with mock objects. Spring AOP (Aspect-Oriented Programming) decouples cross-cutting concerns like declarative transactions, logging, and security."
+    },
+    {
+      title: "JDBC & Hibernate ORM",
+      tag: "Data Access",
+      summary: "Java Database Connectivity (JDBC) defines the low-level API for executing SQL queries and managing database transactions. Hibernate, an Object-Relational Mapping (ORM) framework implementing Jakarta Persistence (JPA), bridges the impedance mismatch between relational database tables and object-oriented domain entities. Hibernate delivers automated schema generation, first- and second-level caching, lazy loading, and HQL/JPQL querying, reducing boilerplate database access code."
+    },
+    {
+      title: "Interfaces, Abstract Classes & SOLID",
+      tag: "OOP Design",
+      summary: "Java implements polymorphic abstraction through abstract classes and interfaces. Interfaces define behavior contracts, supporting multiple inheritance of type and default/static methods since Java 8. Abstract classes offer partial implementations and state encapsulation. Adhering to SOLID principles (Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion) produces decoupled, maintainable class hierarchies that are easily extensible."
+    }
+  ],
+
+  // ── PYTHON TOPICS ────────────────────────────────────────────────────────
+  python: [
+    {
+      title: "Python Memory Management & GC",
+      tag: "Runtime Internals",
+      summary: "CPython allocates and reclaims object memory using reference counting as its primary mechanism. Every object maintains an ob_refcnt counter incremented when referenced and decremented when references go out of scope; objects reaching zero are deallocated immediately. To resolve circular references that reference counting cannot reclaim, Python deploys a cyclic garbage collector organized into three generations (0, 1, 2) that inspects container objects using pointer tracking algorithms."
+    },
+    {
+      title: "Global Interpreter Lock (GIL)",
+      tag: "Runtime Internals",
+      summary: "The Global Interpreter Lock (GIL) is a mutex lock in CPython that restricts execution of Python bytecode to a single native thread at any given moment. Designed to safeguard CPython memory management and reference counting from race conditions, the GIL allows multi-threading to thrive on I/O-bound tasks while preventing CPU-bound threads from achieving parallel multi-core performance in a single process. Developers circumvent GIL CPU bottlenecks via the multiprocessing module or C extensions."
+    },
+    {
+      title: "Decorators & Metaprogramming",
+      tag: "Advanced Python",
+      summary: "Python decorators are first-class functions that accept another function as an input, extend or wrap its execution logic, and return the modified callable. Applied via @decorator syntactic sugar, decorators manage logging, timing, authentication, caching, and rate limiting. Preserving original function metadata requires functools.wraps. Python metaprogramming also encompasses class decorators, dunder method manipulation, and metaclasses (classes of classes) that intercept class creation."
+    },
+    {
+      title: "Generators, Iterators & Yield",
+      tag: "Functional Python",
+      summary: "Python iterators adhere to the iterator protocol by implementing __iter__() and __next__() dunder methods, terminating with StopIteration. Generator functions simplify iterator creation using the yield keyword. When called, generators return lazy iterables that produce elements on-demand rather than allocating complete arrays into RAM upfront. This makes generators essential for streaming multi-gigabyte log files, database cursor processing, and memory-constrained data pipelines."
+    },
+    {
+      title: "List, Dict & Set Comprehensions",
+      tag: "Pythonic Idioms",
+      summary: "Comprehensions provide concise, highly readable syntax for creating collections from iterables through declarative filtering and transformation expressions. Python optimizes list, set, and dictionary comprehensions at the bytecode level, yielding superior execution speed compared to imperative for-loops with explicit .append() calls. Generator expressions extend this syntax to lazy evaluation, saving memory when collections do not require immediate realization."
+    },
+    {
+      title: "OOP, Dunder Methods & Magic Attributes",
+      tag: "OOP Design",
+      summary: "Python supports object-oriented architecture featuring single and multiple inheritance, dynamic duck typing, and special 'dunder' (double underscore) magic methods. Dunder methods hook into Python language syntax: __init__ initializes instance state, __str__ and __repr__ configure string representation, __len__ handles length queries, and __getitem__ enables bracket indexing. Magic methods allow custom classes to integrate seamlessly with native Python operations and protocols."
+    },
+    {
+      title: "Context Managers & 'with' Statement",
+      tag: "Resource Management",
+      summary: "Context managers orchestrate deterministic setup and teardown of external resources (file descriptors, database connections, threading locks) using the with statement. Classes implement context managers through __enter__() and __exit__() dunder methods, guaranteeing resource cleanup even if unhandled exceptions emerge within the execution block. The contextlib module provides the @contextmanager decorator to convert generator functions into concise context managers."
+    },
+    {
+      title: "Asyncio & Cooperative Multitasking",
+      tag: "Concurrency",
+      summary: "The asyncio library enables single-threaded concurrent execution utilizing an event loop, coroutines, and async/await syntax. Instead of relying on OS thread preemption, asyncio employs cooperative multitasking: coroutines voluntarily yield control back to the event loop at I/O boundaries (such as network calls or database queries). This architecture scales to tens of thousands of concurrent network connections with minimal memory overhead, powering modern web frameworks like FastAPI."
+    },
+    {
+      title: "Python Data Structures & Collections",
+      tag: "Data Structures",
+      summary: "Python provides built-in collections alongside the specialized collections module. Lists are mutable dynamic arrays, tuples are immutable fixed sequences, sets are hash tables of unique keys, and dicts are compact hash maps preserving insertion order. The collections module introduces deque (double-ended queues with O(1) appends and pops), Counter for frequency tracking, defaultdict for handling missing keys, and namedtuple for readable lightweight structures."
+    },
+    {
+      title: "Exception Handling & Tracebacks",
+      tag: "Language Fundamentals",
+      summary: "Python handles runtime exceptions using try, except, else, and finally blocks. Catching specific exception types prevents masking unexpected failures. The else block executes only if no exceptions were raised, while the finally block guarantees execution of cleanup actions. Custom exceptions inherit from the built-in Exception class. Python 3's exception chaining (raise from) preserves original traceback contexts across architectural boundaries."
+    },
+    {
+      title: "Modules, Packages & Virtual Environments",
+      tag: "Tooling & Ecosystem",
+      summary: "Python projects organize code into modules (individual .py files) and packages (directories containing __init__.py). Python locates modules via sys.path search order. Virtual environments (venv, poetry, conda) isolate project dependencies, preventing version conflicts between third-party packages across different local projects. Packaging standards employ pyproject.toml to define project metadata, build systems, and distribution configurations."
+    },
+    {
+      title: "NumPy & Vectorized Computing",
+      tag: "Data Science & Performance",
+      summary: "NumPy serves as the foundational library for scientific computing in Python by offering ndarray objects: contiguous, homogeneous multidimensional arrays implemented in C. NumPy eliminates slow Python interpreter loops through vectorized operations and array broadcasting, executing element-wise operations directly on contiguous memory with SIMD hardware acceleration. NumPy underpins the entire data science, machine learning, and AI ecosystem including Pandas, SciPy, and PyTorch."
+    }
+  ],
+
+  // ── CLOUD TOPICS ─────────────────────────────────────────────────────────
+  cloud: [
+    {
+      title: "Cloud Computing Models (IaaS, PaaS, SaaS)",
+      tag: "Cloud Architecture",
+      summary: "Cloud service models categorize infrastructure responsibility between cloud provider and customer. Infrastructure as a Service (IaaS, e.g. AWS EC2) delivers raw compute, storage, and networking, leaving OS and application maintenance to the client. Platform as a Service (PaaS, e.g. Heroku, AWS Elastic Beanstalk) provides fully managed runtimes and databases. Software as a Service (SaaS, e.g. Google Workspace, Salesforce) offers turnkey applications accessed via browsers with zero infrastructure management."
+    },
+    {
+      title: "AWS Core Services & Global Infrastructure",
+      tag: "AWS Services",
+      summary: "Amazon Web Services organizes infrastructure globally into geographic Regions, each housing multiple physically separated Availability Zones (AZs) connected through low-latency fiber links. Core foundational services include Elastic Compute Cloud (EC2) for scalable virtual servers, Simple Storage Service (S3) for durable object storage, Relational Database Service (RDS) for managed database engines, and Route 53 for highly available DNS routing."
+    },
+    {
+      title: "Virtual Private Cloud (VPC) & Networking",
+      tag: "Cloud Networking",
+      summary: "A Virtual Private Cloud (VPC) establishes an isolated private software-defined network in the cloud. Architects segment VPC address spaces into public and private subnets using CIDR notation. Internet Gateways (IGW) route public traffic, while NAT Gateways permit private subnet instances to initiate outbound connections without exposing public IPs. Network Access Control Lists (NACLs) act as stateless subnet firewalls, while Security Groups serve as stateful instance-level firewalls."
+    },
+    {
+      title: "Docker Containerization Fundamentals",
+      tag: "Containers & DevOps",
+      summary: "Docker packages application code, runtime, system tools, and libraries into immutable container images defined via Dockerfiles. Containers leverage Linux kernel namespaces (for process, mount, and network isolation) and cgroups (for CPU and memory resource quotas) to achieve lightweight virtualization without running full guest operating systems. Containers guarantee environmental consistency across development, staging, and production environments."
+    },
+    {
+      title: "Kubernetes Architecture & Orchestration",
+      tag: "Orchestration",
+      summary: "Kubernetes orchestrates containerized workloads across server clusters. The Control Plane (API Server, etcd, Scheduler, Controller Manager) maintains desired cluster state. Worker Nodes run kubelet, kube-proxy, and container runtimes to execute Pods (the smallest deployable units). Kubernetes manages automated container scheduling, self-healing pod restarts, horizontal pod auto-scaling (HPA), rolling zero-downtime deployments, and service discovery with load balancing."
+    },
+    {
+      title: "Serverless Architecture & Event-Driven Systems",
+      tag: "Serverless",
+      summary: "Serverless architectures (AWS Lambda, Azure Functions, Cloud Functions) execute modular code in ephemeral containers in response to event triggers (HTTP requests, queue messages, file uploads). The cloud provider completely automates server provisioning, operating system patching, and horizontal scaling. Users are billed exclusively for active execution milliseconds and request volume, enabling highly responsive, cost-effective microservices without idle server costs."
+    },
+    {
+      title: "Infrastructure as Code (IaC) & Terraform",
+      tag: "DevOps & Automation",
+      summary: "Infrastructure as Code (IaC) replaces manual console provisioning with declarative configuration files subject to version control and automated testing. HashiCorp Terraform uses HashiCorp Configuration Language (HCL) to orchestrate multi-cloud resources. Terraform maintains state files tracking provisioned infrastructure, computes deterministic execution plans (terraform plan), and provisions updates incrementally (terraform apply), ensuring reproducibility and eliminating configuration drift."
+    },
+    {
+      title: "CI/CD Pipelines & DevOps Automation",
+      tag: "DevOps & Automation",
+      summary: "Continuous Integration and Continuous Deployment (CI/CD) pipelines automate the software release lifecycle from code commit to production delivery. CI systems (GitHub Actions, GitLab CI, Jenkins) trigger automated unit testing, linting, and security vulnerability scanning on pull requests. CD pipelines automate container builds, environment configuration, artifact publishing, and automated canary or blue-green production deployments, minimizing deployment risk."
+    },
+    {
+      title: "Cloud Storage Models & Databases",
+      tag: "Data Storage",
+      summary: "Cloud platforms provide distinct storage paradigms: Object Storage (AWS S3) for unstructured files and static assets with 99.999999999% durability, Block Storage (AWS EBS) for high-IOPS virtual drive attachments to VMs, and File Storage (AWS EFS) for shared NFS network filesystems. Managed database offerings span relational databases (RDS, Aurora) with automated replication, alongside NoSQL key-value/document stores (DynamoDB, CosmosDB) delivering single-digit millisecond latency at scale."
+    },
+    {
+      title: "Cloud Security, IAM & Zero Trust",
+      tag: "Cloud Security",
+      summary: "Cloud security relies on the Shared Responsibility Model: providers secure the cloud infrastructure, while customers secure data, identity, and application configurations within the cloud. Identity and Access Management (IAM) controls authentication and fine-grained authorization policies following the Principle of Least Privilege. Implementing Zero Trust mandates continuous identity verification, encrypted data in-transit (TLS) and at-rest (KMS), and centralized audit logging (CloudTrail)."
+    },
+    {
+      title: "High Availability & Auto-Scaling",
+      tag: "Reliability & Scale",
+      summary: "High availability designs deploy multi-AZ redundant compute instances behind Elastic Load Balancers to eliminate single points of failure. Auto Scaling Groups dynamically provision or terminate VM instances in response to fluctuating metric thresholds (CPU usage, network traffic, queue depth). Cross-region replication and active-active architectures deliver disaster recovery capabilities with low Recovery Time Objectives (RTO) and Recovery Point Objectives (RPO)."
+    },
+    {
+      title: "Cloud Observability & Distributed Tracing",
+      tag: "Site Reliability",
+      summary: "Cloud observability synthesizes the three pillars: Metrics (numerical time-series data like CPU and memory usage), Logs (structured application and system event records), and Distributed Traces (tracking request flows through interconnected microservices). Tools such as AWS CloudWatch, Prometheus, Grafana, and OpenTelemetry provide real-time dashboards, automated threshold alarms, and latency bottleneck isolation across complex distributed microservice meshes."
+    }
+  ],
+
+  // ── CYBERSECURITY TOPICS ─────────────────────────────────────────────────
+  cybersecurity: [
+    {
+      title: "The CIA Triad & Threat Modeling",
+      tag: "Security Fundamentals",
+      summary: "The CIA Triad defines the bedrock principles of information security: Confidentiality (restricting data access to authorized entities), Integrity (guaranteeing information accuracy and preventing unauthorized tampering), and Availability (ensuring systems remain accessible to legitimate users). Threat modeling methodologies like STRIDE (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege) systematically identify vulnerabilities during system design phases."
+    },
+    {
+      title: "Symmetric & Asymmetric Cryptography",
+      tag: "Cryptography",
+      summary: "Cryptography safeguards data privacy and authenticity. Symmetric encryption (AES, ChaCha20) uses a single secret key for both encryption and decryption, offering rapid throughput ideal for encrypting bulk data at rest. Asymmetric encryption (RSA, Elliptic Curve Cryptography) employs a mathematically linked public/private key pair: data encrypted with the public key can only be decrypted by the corresponding private key, resolving key distribution challenges and powering digital signatures."
+    },
+    {
+      title: "Cryptographic Hashing & Salted Hashes",
+      tag: "Cryptography",
+      summary: "Cryptographic hash functions (SHA-256, BLAKE3) deterministically convert arbitrary data into fixed-size digest strings. Key properties include one-way irreversibility and collision resistance. Storing passwords securely requires salted key derivation functions such as bcrypt, Argon2, or PBKDF2: appending a unique random cryptographic salt defeats precomputed Rainbow Table attacks, while tunable work factors slow down hardware GPU brute-force attacks."
+    },
+    {
+      title: "TLS/SSL Handshake & PKI",
+      tag: "Network Security",
+      summary: "Public Key Infrastructure (PKI) underpins digital certificates issued by trusted Certificate Authorities (CAs). Transport Layer Security (TLS 1.3) protects internet traffic by authenticating server certificates and executing an ephemeral Diffie-Hellman key exchange during handshake initialization. This establishes symmetric session keys for subsequent traffic, guaranteeing data confidentiality, message integrity via HMACs, and Forward Secrecy against compromised private keys."
+    },
+    {
+      title: "OWASP Top 10 Web Vulnerabilities",
+      tag: "Web App Security",
+      summary: "The Open Web Application Security Project (OWASP) Top 10 identifies critical web security risks, including Broken Access Control, Cryptographic Failures, Injection attacks, Insecure Design, Security Misconfiguration, and Server-Side Request Forgery (SSRF). Development teams adopt OWASP guidelines to implement defensive coding practices, automated SAST/DAST vulnerability scanning, and secure software development lifecycle (SSDLC) governance."
+    },
+    {
+      title: "SQL Injection & Parameterized Queries",
+      tag: "Web App Security",
+      summary: "SQL Injection (SQLi) occurs when malicious SQL fragments are concatenated into untrusted database query strings, enabling attackers to bypass authentication, extract confidential records, or drop tables. Defeating SQLi requires Parameterized Queries and Prepared Statements, which strictly separate executable SQL code from user-supplied data inputs. Secondary defenses include least-privilege database user accounts and Web Application Firewalls (WAF)."
+    },
+    {
+      title: "Cross-Site Scripting (XSS) Types & Mitigation",
+      tag: "Web App Security",
+      summary: "XSS occurs when applications inject untrusted script payloads into rendered web pages. Variants include Stored XSS (persistent in databases), Reflected XSS (mirrored in immediate request URLs), and DOM-based XSS (executed client-side in the DOM). XSS allows attackers to hijack session cookies, deface sites, or harvest keystrokes. Defenses require automated context-aware output encoding, strict Content Security Policy (CSP) headers, and HttpOnly cookie flags."
+    },
+    {
+      title: "CSRF & SameSite Cookie Protection",
+      tag: "Web App Security",
+      summary: "Cross-Site Request Forgery (CSRF) tricks an authenticated victim's browser into transmitting unauthorized state-changing requests to a target application that relies solely on ambient credentials (like cookies). Modern defenses enforce the SameSite cookie attribute (Strict or Lax), preventing cross-site requests from including session cookies. Robust architectures additionally validate unique, cryptographically random Anti-CSRF Synchronizer Tokens on non-GET state-modifying requests."
+    },
+    {
+      title: "Modern Authentication: OAuth 2.0, OIDC & JWT",
+      tag: "Identity & Access",
+      summary: "Modern identity architectures separate authentication from authorization. OAuth 2.0 is an authorization delegation protocol allowing third-party applications to access resources via scoped Access Tokens without exposing user credentials. OpenID Connect (OIDC) extends OAuth 2.0 to provide identity authentication via signed ID Tokens. JSON Web Tokens (JWT) encapsulate stateless cryptographically signed claims, requiring secure signature verification and protected storage to prevent token theft."
+    },
+    {
+      title: "Network Security: Firewalls, IDS & IPS",
+      tag: "Network Security",
+      summary: "Network perimeters employ layered defenses to inspect and control traffic flows. Stateful packet inspection firewalls and Next-Generation Firewalls (NGFW) enforce Layer 3–7 access control rules. Intrusion Detection Systems (IDS) passively monitor packet streams for known attack signatures and anomalous behavioral patterns. Intrusion Prevention Systems (IPS) actively intercept, drop malicious packets, and block attacking IP addresses in real time."
+    },
+    {
+      title: "Zero Trust Security & Micro-segmentation",
+      tag: "Enterprise Security",
+      summary: "Zero Trust replaces outdated perimeter-based 'castle-and-moat' architectures with the tenet: 'never trust, always verify'. Zero Trust mandates that every request—originating internally or externally—must be strictly authenticated, authorized, and encrypted. Network micro-segmentation divides workloads into granular security zones, preventing lateral movement of adversaries who compromise individual nodes within enterprise corporate environments."
+    },
+    {
+      title: "Penetration Testing, Red Teaming & Incident Response",
+      tag: "Offensive & Defensive Security",
+      summary: "Offensive security teams conduct vulnerability assessments, penetration tests, and adversarial Red Team exercises to simulate realistic cyberattacks against corporate assets. Defensive Blue Teams monitor Security Operations Center (SOC) telemetry using SIEM and EDR solutions. Effective Incident Response (IR) plans establish rapid containment, eradication, forensic post-mortem analysis, and disaster recovery procedures to minimize operational business disruption."
+    }
   ],
 };
 

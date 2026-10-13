@@ -76,38 +76,66 @@ def generate_4digit_otp() -> str:
 _last_smtp_error: str = ""
 
 
-def send_email_notification(to_email: str, subject: str, html_content: str, text_content: str = "") -> bool:
+def _send_via_brevo(to_email: str, subject: str, html_content: str, text_content: str, sender: str) -> bool:
     """
-    Sends email if SMTP environment variables are configured.
-    Dynamically loads backend/.env so credentials are never stale.
-    Returns True if sent successfully, False otherwise.
+    Send email via Brevo (Sendinblue) Transactional Email HTTP API.
+    Works over HTTPS — not affected by SMTP firewall blocks.
+    Requires BREVO_API_KEY in backend/.env
     """
     global _last_smtp_error
-    _last_smtp_error = ""
-
-    # Always ensure the freshest .env variables are loaded
-    try:
-        from dotenv import load_dotenv
-        env_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".env"))
-        if os.path.exists(env_path):
-            load_dotenv(env_path, override=True)
-    except Exception as e:
-        print(f"[InterviewMate Email System] env reload warning: {e}")
-
-    smtp_host = os.getenv("SMTP_HOST", "").strip()
-    smtp_port_raw = os.getenv("SMTP_PORT", "587").strip()
-    smtp_port = int(smtp_port_raw) if smtp_port_raw.isdigit() else 587
-    smtp_user = os.getenv("SMTP_USER", "").strip()
-    smtp_pass = (os.getenv("SMTP_PASSWORD") or os.getenv("SMTP_PASS") or "").strip()
-    sender    = (os.getenv("SMTP_FROM") or smtp_user or "noreply@interviewmate.ai").strip()
-
-    print(f"[InterviewMate Email System] -> Attempting send to: {to_email} | Subject: {subject} | Host: {smtp_host}:{smtp_port} | User: {smtp_user}")
-
-    if not (smtp_host and smtp_user and smtp_pass):
-        _last_smtp_error = "SMTP credentials (SMTP_HOST, SMTP_USER, SMTP_PASSWORD) are not configured in backend/.env"
-        print(f"[InterviewMate Email System] Warning: {_last_smtp_error}")
+    api_key = os.getenv("BREVO_API_KEY", "").strip()
+    if not api_key:
         return False
 
+    sender_name = "InterviewMate"
+    sender_email = os.getenv("BREVO_SENDER_EMAIL", os.getenv("SMTP_FROM", sender)).strip()
+
+    payload = json.dumps({
+        "sender": {"name": sender_name, "email": sender_email},
+        "to": [{"email": to_email}],
+        "subject": subject,
+        "htmlContent": html_content,
+        "textContent": text_content or "",
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        "https://api.brevo.com/v3/smtp/email",
+        data=payload,
+        headers={
+            "accept": "application/json",
+            "api-key": api_key,
+            "content-type": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            status_code = resp.status
+            if status_code in (200, 201):
+                print(f"[InterviewMate Email System] -> Email sent via Brevo API to {to_email}")
+                return True
+            _last_smtp_error = f"Brevo API returned status {status_code}"
+            print(f"[InterviewMate Email System] -> Brevo API error: {_last_smtp_error}")
+            return False
+    except urllib.error.HTTPError as e:
+        body = ""
+        try:
+            body = e.read().decode("utf-8")[:300]
+        except Exception:
+            pass
+        _last_smtp_error = f"Brevo API HTTP {e.code}: {body}"
+        print(f"[InterviewMate Email System] -> Brevo API failed: {_last_smtp_error}")
+        return False
+    except Exception as e:
+        _last_smtp_error = f"Brevo API error: {e}"
+        print(f"[InterviewMate Email System] -> Brevo API exception: {e}")
+        return False
+
+
+def _send_via_smtp(to_email: str, subject: str, html_content: str, text_content: str,
+                   smtp_host: str, smtp_port: int, smtp_user: str, smtp_pass: str, sender: str) -> bool:
+    """Send email via SMTP (fallback when Brevo is not configured)."""
+    global _last_smtp_error
     try:
         import smtplib
         import email.utils
@@ -141,12 +169,58 @@ def send_email_notification(to_email: str, subject: str, html_content: str, text
                 server.login(smtp_user, smtp_pass)
                 server.sendmail(sender, [to_email], msg.as_string())
 
-        print(f"[InterviewMate Email System] -> Email successfully sent via SMTP to {to_email}")
+        print(f"[InterviewMate Email System] -> Email sent via SMTP to {to_email}")
         return True
     except Exception as e:
         _last_smtp_error = str(e)
-        print(f"[InterviewMate Email System] -> Warning: SMTP send failed ({e})")
+        print(f"[InterviewMate Email System] -> SMTP send failed ({e})")
         return False
+
+
+def send_email_notification(to_email: str, subject: str, html_content: str, text_content: str = "") -> bool:
+    """
+    Sends a transactional email.
+    Priority 1: Brevo HTTP API (BREVO_API_KEY) — works through firewalls via HTTPS.
+    Priority 2: SMTP fallback (SMTP_HOST / SMTP_USER / SMTP_PASSWORD).
+    Dynamically reloads backend/.env so credentials are never stale.
+    Returns True if sent successfully, False otherwise.
+    """
+    global _last_smtp_error
+    _last_smtp_error = ""
+
+    # Always reload the freshest .env variables
+    try:
+        from dotenv import load_dotenv
+        env_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".env"))
+        if os.path.exists(env_path):
+            load_dotenv(env_path, override=True)
+    except Exception as e:
+        print(f"[InterviewMate Email System] env reload warning: {e}")
+
+    smtp_host     = os.getenv("SMTP_HOST", "").strip()
+    smtp_port_raw = os.getenv("SMTP_PORT", "587").strip()
+    smtp_port     = int(smtp_port_raw) if smtp_port_raw.isdigit() else 587
+    smtp_user     = os.getenv("SMTP_USER", "").strip()
+    smtp_pass     = (os.getenv("SMTP_PASSWORD") or os.getenv("SMTP_PASS") or "").strip()
+    sender        = (os.getenv("SMTP_FROM") or smtp_user or "noreply@interviewmate.ai").strip()
+
+    print(f"[InterviewMate Email System] -> Sending to: {to_email} | Subject: {subject}")
+
+    # ── Priority 1: Brevo HTTP API ────────────────────────────────────────────
+    if os.getenv("BREVO_API_KEY", "").strip():
+        result = _send_via_brevo(to_email, subject, html_content, text_content, sender)
+        if result:
+            return True
+        print(f"[InterviewMate Email System] -> Brevo failed, trying SMTP fallback...")
+
+    # ── Priority 2: SMTP fallback ─────────────────────────────────────────────
+    if smtp_host and smtp_user and smtp_pass:
+        return _send_via_smtp(to_email, subject, html_content, text_content,
+                              smtp_host, smtp_port, smtp_user, smtp_pass, sender)
+
+    _last_smtp_error = "No email provider configured. Set BREVO_API_KEY (recommended) or SMTP credentials in backend/.env"
+    print(f"[InterviewMate Email System] Warning: {_last_smtp_error}")
+    return False
 
 
 def hash_password(password: str) -> str:
