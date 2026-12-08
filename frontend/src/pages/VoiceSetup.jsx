@@ -504,6 +504,7 @@ export default function VoiceSetup() {
                         <button
                           key={question.id}
                           type="button"
+                          aria-pressed={selected}
                           onClick={() => toggleQuestion(question.id)}
                           style={{
                             width: "100%", textAlign: "left", cursor: "pointer",
@@ -517,9 +518,9 @@ export default function VoiceSetup() {
                           <span style={{
                             width: 20, height: 20, borderRadius: 6, flexShrink: 0,
                             display: "grid", placeItems: "center", marginTop: 1,
-                            background: selected ? "#10b981" : "rgba(255,255,255,0.05)",
-                            border: selected ? "1px solid #10b981" : "1px solid var(--border)",
-                            color: "#fff", fontSize: 12, fontWeight: 900,
+                            background: selected ? "#10b981" : "var(--bg-secondary, #f1f5f9)",
+                            border: selected ? "1px solid #10b981" : "1px solid #94a3b8",
+                            color: selected ? "#fff" : "#475569", fontSize: 12, fontWeight: 900,
                           }}>{selected ? "✓" : index + 1}</span>
                           <div style={{ minWidth: 0, flex: 1 }}>
                             <div style={{ fontSize: 13, lineHeight: 1.55 }}>{question.question}</div>
