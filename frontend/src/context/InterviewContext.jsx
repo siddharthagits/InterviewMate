@@ -11,6 +11,7 @@ export function InterviewProvider({ children }) {
     duration: "",
     company: "",          // NEW — company-specific mode
     pressureMode: false,  // NEW — per-question timer
+    voiceQuestions: [],
     answers: [],
   });
 

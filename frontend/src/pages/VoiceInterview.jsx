@@ -168,6 +168,18 @@ export default function VoiceInterview() {
   useEffect(() => {
     if (!interviewData.role) return;
     const count = interviewData.voiceCount || 8;
+
+    if (interviewData.voiceQuestions?.length) {
+      const selectedQuestions = interviewData.voiceQuestions.slice(0, count);
+      setQuestions(selectedQuestions);
+      setCtxQs(selectedQuestions);
+      setAnswers(new Array(selectedQuestions.length).fill(""));
+      answersRef.current = new Array(selectedQuestions.length).fill("");
+      speechDurationRef.current = new Array(selectedQuestions.length).fill(0);
+      setLoading(false);
+      return;
+    }
+
     (async () => {
       try {
         const r = await api.post("/generate-questions", {

@@ -180,7 +180,7 @@ export default function VoiceLanding() {
         {/* CTAs */}
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center", animation: "fadeUp 0.5s ease 0.3s both" }}>
           <Link
-            to="/voice/setup"
+            to="/voice/setup?mode=ai"
             className="btn"
             style={{
               padding: "16px 36px", fontSize: 16, fontWeight: 800, borderRadius: 16,
@@ -189,7 +189,14 @@ export default function VoiceLanding() {
               boxShadow: "0 6px 30px rgba(16,185,129,0.45)",
             }}
           >
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><AppIcon name="mic" size={16} /> Start Voice Interview</span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><AppIcon name="mic" size={16} /> AI Voice Interview</span>
+          </Link>
+          <Link
+            to="/voice/setup?mode=manual"
+            className="btn btn-outline"
+            style={{ padding: "16px 32px", fontSize: 15 }}
+          >
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><AppIcon name="list" size={16} /> Select Questions Manually</span>
           </Link>
           <Link
             to="/setup"
@@ -307,7 +314,7 @@ export default function VoiceLanding() {
             </div>
 
             <Link
-              to="/voice/setup"
+              to="/voice/setup?mode=ai"
               className="btn"
               style={{
                 display: "inline-flex", marginTop: 36,

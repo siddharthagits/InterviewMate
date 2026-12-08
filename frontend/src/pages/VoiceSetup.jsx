@@ -1,8 +1,82 @@
 import { AppIcon } from "../components/common/AppIcon";
 import { useState, useEffect, useRef } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
+import api from "../api/api";
 import { useInterview } from "../context/InterviewContext";
 import ThemeToggle from "../components/ThemeToggle";
+
+const MANUAL_QUESTION_BANK = [
+  { id: "manual-basic-1", type: "text", difficulty: "Basic", question: "Tell me about yourself and your background." },
+  { id: "manual-basic-2", type: "text", difficulty: "Basic", question: "Why do you want to work in this role?" },
+  { id: "manual-basic-3", type: "text", difficulty: "Basic", question: "What are your greatest strengths?" },
+  { id: "manual-basic-4", type: "text", difficulty: "Basic", question: "What is your biggest weakness, and how are you improving it?" },
+  { id: "manual-basic-5", type: "text", difficulty: "Basic", question: "Why should we hire you?" },
+  { id: "manual-basic-6", type: "text", difficulty: "Basic", question: "What motivates you to do your best work?" },
+  { id: "manual-basic-7", type: "text", difficulty: "Basic", question: "Where do you see yourself in three years?" },
+  { id: "manual-basic-8", type: "text", difficulty: "Basic", question: "How do you stay organized and manage your daily tasks?" },
+  { id: "manual-basic-9", type: "text", difficulty: "Basic", question: "How do you prefer to receive feedback?" },
+  { id: "manual-basic-10", type: "text", difficulty: "Basic", question: "What do you know about our company?" },
+
+  { id: "manual-medium-1", type: "text", difficulty: "Medium", question: "Describe a challenging project you worked on and your contribution." },
+  { id: "manual-medium-2", type: "text", difficulty: "Medium", question: "Tell me about a time you had to learn something quickly." },
+  { id: "manual-medium-3", type: "text", difficulty: "Medium", question: "How do you handle conflicts in a team?" },
+  { id: "manual-medium-4", type: "text", difficulty: "Medium", question: "Describe a mistake you made and what you learned from it." },
+  { id: "manual-medium-5", type: "text", difficulty: "Medium", question: "How do you prioritize tasks when everything feels urgent?" },
+  { id: "manual-medium-6", type: "text", difficulty: "Medium", question: "Tell me about a time you disagreed with a teammate or manager." },
+  { id: "manual-medium-7", type: "text", difficulty: "Medium", question: "How do you handle tight deadlines without compromising quality?" },
+  { id: "manual-medium-8", type: "text", difficulty: "Medium", question: "Describe a situation where you improved a process or solved a recurring problem." },
+  { id: "manual-medium-9", type: "text", difficulty: "Medium", question: "How do you explain a complex technical concept to a non-technical person?" },
+  { id: "manual-medium-10", type: "text", difficulty: "Medium", question: "Tell me about a time you had to take initiative without being asked." },
+  { id: "manual-medium-11", type: "text", difficulty: "Medium", question: "How do you ensure code quality and maintainability in your work?" },
+  { id: "manual-medium-12", type: "text", difficulty: "Medium", question: "How do you test an application or API before deployment?" },
+
+  { id: "manual-hard-1", type: "text", difficulty: "Hard", question: "Design a scalable system for handling high-traffic requests. Explain the trade-offs." },
+  { id: "manual-hard-2", type: "text", difficulty: "Hard", question: "How would you migrate a monolithic application to microservices without downtime?" },
+  { id: "manual-hard-3", type: "text", difficulty: "Hard", question: "How would you investigate latency that appears only during peak traffic?" },
+  { id: "manual-hard-4", type: "text", difficulty: "Hard", question: "Describe how you would design a distributed caching layer for global users." },
+  { id: "manual-hard-5", type: "text", difficulty: "Hard", question: "How do you maintain data consistency across distributed services?" },
+  { id: "manual-hard-6", type: "text", difficulty: "Hard", question: "What trade-offs would you consider when choosing availability over consistency?" },
+  { id: "manual-hard-7", type: "text", difficulty: "Hard", question: "How would you plan a zero-downtime database migration?" },
+  { id: "manual-hard-8", type: "text", difficulty: "Hard", question: "Describe your approach to incident management and a postmortem." },
+  { id: "manual-hard-9", type: "text", difficulty: "Hard", question: "How would you improve the performance of a slow application in production?" },
+  { id: "manual-hard-10", type: "text", difficulty: "Hard", question: "How would you secure an application that processes sensitive customer data?" },
+];
+
+function getQuestionDifficulty(question) {
+  const text = question.toLowerCase();
+  const hardMarkers = [
+    "scalable", "microservice", "distributed", "architecture", "migration", "downtime",
+    "complex", "security", "latency", "peak traffic", "incident", "postmortem", "trade-off",
+    "consistency", "availability", "performance optimization", "high-traffic", "caching layer"
+  ];
+  if (hardMarkers.some(marker => text.includes(marker))) return "Hard";
+
+  const mediumMarkers = [
+    "challenging", "project", "deadline", "team", "conflict", "debug", "production",
+    "code quality", "maintainability", "system design", "api", "database", "mentor",
+    "disagree", "technical debt", "learn something quickly", "prioritize", "mistake"
+  ];
+  if (mediumMarkers.some(marker => text.includes(marker))) return "Medium";
+
+  return "Basic";
+}
+
+function sortInterviewQuestions(questions) {
+  const difficultyRank = { Basic: 0, Medium: 1, Hard: 2 };
+  return [...questions]
+    .map(question => ({
+      ...question,
+      difficulty: question.difficulty || getQuestionDifficulty(question.question || ""),
+    }))
+    .sort((a, b) => {
+      const aText = (a.question || "").toLowerCase();
+      const bText = (b.question || "").toLowerCase();
+      const aIntroduction = aText.includes("tell me about yourself") ? 0 : 1;
+      const bIntroduction = bText.includes("tell me about yourself") ? 0 : 1;
+      if (aIntroduction !== bIntroduction) return aIntroduction - bIntroduction;
+      return difficultyRank[a.difficulty] - difficultyRank[b.difficulty];
+    });
+}
 
 const STEPS = [
   {
@@ -28,6 +102,7 @@ const STEPS = [
       { value: "10", icon: "trophy", desc: "~12 min" },
     ],
   },
+  { name: "questions", label: "Choose Questions", subtitle: "Select the questions you want to answer.", isQuestionStep: true },
   { name: "_miccheck", label: "Mic Check", subtitle: "Let's make sure your microphone is working.", isMicCheck: true },
 ];
 
@@ -62,19 +137,40 @@ function MicRing({ active }) {
 
 export default function VoiceSetup() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const selectionMode = searchParams.get("mode") === "manual" ? "manual" : "ai";
+  const setupSteps = selectionMode === "manual"
+    ? STEPS.filter(stepItem => stepItem.name !== "count")
+    : STEPS.filter(stepItem => stepItem.name !== "questions");
   const { setInterviewData } = useInterview();
 
   const [step, setStep]   = useState(0);
-  const [form, setForm]   = useState({ role: "", count: "8" });
+  const [form, setForm]   = useState({ role: "", count: "8", selectedQuestionIds: [] });
+  const [availableQuestions, setAvailableQuestions] = useState([]);
+  const [questionSearch, setQuestionSearch] = useState("");
+  const [questionsLoading, setQuestionsLoading] = useState(false);
+  const [questionsError, setQuestionsError] = useState("");
   const [micState, setMicState] = useState("idle"); // idle | listening | success | error
   const [micText, setMicText]   = useState("");
   const srRef = useRef(null);
 
-  const current  = STEPS[step];
-  const isLast   = step === STEPS.length - 1;
+  const current  = setupSteps[step];
+  const isLast   = step === setupSteps.length - 1;
+  const filteredQuestions = availableQuestions.filter(question => {
+    const searchText = questionSearch.trim().toLowerCase();
+    if (!searchText) return true;
+    return `${question.question || ""} ${question.difficulty || getQuestionDifficulty(question.question || "")}`
+      .toLowerCase()
+      .includes(searchText);
+  });
+
+  const selectedCount = form.selectedQuestionIds.length;
+  const requiredCount = selectionMode === "manual" ? selectedCount : (parseInt(form.count) || 8);
   const canNext  = current.isMicCheck
     ? micState === "success"
-    : !!form[current.name];
+    : current.isQuestionStep
+      ? selectedCount > 0
+      : !!form[current.name];
 
   const select = (v) => setForm(p => ({ ...p, [current.name]: v }));
 
@@ -101,16 +197,106 @@ export default function VoiceSetup() {
 
   useEffect(() => () => { try { srRef.current?.stop(); } catch {} }, []);
 
+  useEffect(() => {
+    if (!form.role) return;
+    let cancelled = false;
+    setQuestionsLoading(true);
+    setQuestionsError("");
+    api.post("/generate-questions", {
+      role: form.role,
+      experience: "Fresher",
+      language: "English",
+      difficulty: "Medium",
+      company: null,
+    }).then(response => {
+      if (cancelled) return;
+      const generatedText = (response.data.questions || []).filter(q => q.type === "text");
+      const supplement = [
+        "Tell me about yourself and your background.",
+        `What are your core strengths as a ${form.role}?`,
+        "Describe a challenging project you worked on.",
+        "How do you handle tight deadlines?",
+        "Where do you see yourself in 3 years?",
+        "Tell me about a time you had to learn something quickly.",
+        "How do you handle conflicts in a team?",
+        "What motivates you to do your best work?",
+        "Describe a mistake you made and what you learned from it.",
+        "How do you prioritize tasks when everything feels urgent?",
+      ].map((question, index) => ({ id: `voice-${index + 1}`, type: "text", question }));
+      const textQuestions = [...generatedText];
+      MANUAL_QUESTION_BANK.forEach(question => {
+        if (!textQuestions.some(existing => existing.question.toLowerCase() === question.question.toLowerCase())) {
+          textQuestions.push(question);
+        }
+      });
+      supplement.forEach(question => {
+        if (!textQuestions.some(existing => existing.question.toLowerCase() === question.question.toLowerCase())) {
+          textQuestions.push(question);
+        }
+      });
+      setAvailableQuestions(sortInterviewQuestions(textQuestions));
+      setForm(previous => ({
+        ...previous,
+        selectedQuestionIds: selectionMode === "manual"
+          ? []
+          : textQuestions.slice(0, parseInt(previous.count) || 8).map(q => q.id),
+      }));
+    }).catch(() => {
+      if (cancelled) return;
+      const fallback = [
+        "Tell me about yourself and your background.",
+        `What are your core strengths as a ${form.role}?`,
+        "Describe a challenging project you worked on.",
+        "How do you handle tight deadlines?",
+        "Where do you see yourself in 3 years?",
+        "Tell me about a time you had to learn something quickly.",
+        "How do you handle conflicts in a team?",
+        "What motivates you to do your best work?",
+        "Describe a mistake you made and what you learned from it.",
+        "How do you prioritize tasks when everything feels urgent?",
+      ].map((question, index) => ({ id: `voice-${index + 1}`, type: "text", question }));
+      const expandedFallback = [...MANUAL_QUESTION_BANK, ...fallback];
+      setAvailableQuestions(sortInterviewQuestions(expandedFallback));
+      setForm(previous => ({
+        ...previous,
+        selectedQuestionIds: selectionMode === "manual"
+          ? []
+          : fallback.slice(0, parseInt(previous.count) || 8).map(q => q.id),
+      }));
+      setQuestionsError("Using the built-in question bank because the AI question service was unavailable.");
+    }).finally(() => {
+      if (!cancelled) setQuestionsLoading(false);
+    });
+    return () => { cancelled = true; };
+  }, [form.role, form.count, selectionMode]);
+
+  const toggleQuestion = (questionId) => {
+    setForm(previous => {
+      const selected = previous.selectedQuestionIds;
+      if (selected.includes(questionId)) {
+        return { ...previous, selectedQuestionIds: selected.filter(id => id !== questionId) };
+      }
+      if (selectionMode !== "manual" && selected.length >= requiredCount) return previous;
+      return { ...previous, selectedQuestionIds: [...selected, questionId] };
+    });
+  };
+
   const launch = () => {
     setInterviewData(p => ({
       ...p,
       role: form.role,
       experience: "Fresher",
       difficulty: "Medium",
-      voiceCount: parseInt(form.count) || 8,
+      voiceCount: selectionMode === "manual"
+        ? form.selectedQuestionIds.length
+        : (parseInt(form.count) || 8),
       language: "English",
       company: "",
       pressureMode: false,
+      selectionMode,
+      voiceQuestions: selectionMode === "manual"
+        ? availableQuestions.filter(q => form.selectedQuestionIds.includes(q.id))
+        : [],
     }));
     navigate("/voice-interview");
   };
@@ -175,12 +361,22 @@ export default function VoiceSetup() {
         <div style={{ textAlign: "center", marginBottom: 28 }}>
           <div style={{
             display: "inline-flex", alignItems: "center", gap: 8,
+            marginBottom: 10, padding: "6px 12px", borderRadius: 99,
+            background: selectionMode === "manual" ? "rgba(124,58,237,0.10)" : "rgba(16,185,129,0.10)",
+            border: `1px solid ${selectionMode === "manual" ? "rgba(124,58,237,0.25)" : "rgba(16,185,129,0.25)"}`,
+            color: selectionMode === "manual" ? "#a78bfa" : "#10b981",
+            fontSize: 12, fontWeight: 800,
+          }}>
+            {selectionMode === "manual" ? "Manual Question Selection" : "AI-Generated Interview"}
+          </div>
+          <div style={{
+            display: "inline-flex", alignItems: "center", gap: 8,
             marginBottom: 12,
             fontSize: 12, fontWeight: 800, color: "#10b981",
             letterSpacing: "0.14em", textTransform: "uppercase",
           }}>
             <span style={{ width: 18, height: 1.5, background: "#10b981", display: "inline-block", borderRadius: 2 }} />
-            <span>Step {step + 1} of {STEPS.length}</span>
+            <span>Step {step + 1} of {setupSteps.length}</span>
             <span style={{ width: 18, height: 1.5, background: "#10b981", display: "inline-block", borderRadius: 2 }} />
           </div>
           <h1 style={{
@@ -194,7 +390,7 @@ export default function VoiceSetup() {
 
         {/* Step progress */}
         <div style={{ display: "flex", gap: 4, marginBottom: 28 }}>
-          {STEPS.map((_, i) => (
+          {setupSteps.map((_, i) => (
             <div key={i} style={{
               flex: 1, height: 3, borderRadius: 99,
               background: i <= step
@@ -214,7 +410,7 @@ export default function VoiceSetup() {
         }}>
 
           {/* ── Option step ── */}
-          {!current.isMicCheck && (
+          {!current.isMicCheck && !current.isQuestionStep && (
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
               {current.options.map(({ value, icon, desc }) => {
                 const sel = form[current.name] === value;
@@ -243,6 +439,103 @@ export default function VoiceSetup() {
                   </button>
                 );
               })}
+            </div>
+          )}
+
+          {/* ── Question selection step ── */}
+          {current.isQuestionStep && (
+            <div>
+              {questionsLoading ? (
+                <div style={{ textAlign: "center", color: "var(--text-muted)", padding: "28px 12px" }}>
+                  Loading interview questions…
+                </div>
+              ) : (
+                <>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+                    <span style={{ fontSize: 13, color: "var(--text-muted)" }}>
+                      Choose one or more questions
+                    </span>
+                    <span style={{ fontSize: 13, fontWeight: 800, color: selectedCount > 0 ? "#10b981" : "#f59e0b" }}>
+                      {selectedCount} selected
+                    </span>
+                  </div>
+                  {questionsError && (
+                    <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 12 }}>{questionsError}</div>
+                  )}
+                  <div style={{ position: "relative", marginBottom: 12 }}>
+                    <span style={{ position: "absolute", left: 13, top: "50%", transform: "translateY(-50%)", zIndex: 1, pointerEvents: "none" }}>
+                      <AppIcon name="search" size={16} color="var(--text-muted)" />
+                    </span>
+                    <input
+                      type="text"
+                      value={questionSearch}
+                      onChange={event => setQuestionSearch(event.target.value)}
+                      placeholder="Search questions or difficulty (Basic, Medium, Hard)"
+                      style={{
+                        width: "100%", boxSizing: "border-box",
+                        padding: "12px 42px 12px 40px", borderRadius: 12,
+                        border: "1px solid var(--border-hover)",
+                        background: "var(--card)", color: "var(--text)",
+                        fontSize: 13, outline: "none",
+                      }}
+                    />
+                    {questionSearch && (
+                      <button
+                        type="button"
+                        onClick={() => setQuestionSearch("")}
+                        aria-label="Clear search"
+                        style={{
+                          position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)",
+                          width: 28, height: 28, borderRadius: 8, border: "none",
+                          background: "rgba(255,255,255,0.06)", color: "var(--text-muted)", cursor: "pointer",
+                        }}
+                      >×</button>
+                    )}
+                  </div>
+                  {filteredQuestions.length === 0 && (
+                    <div style={{ padding: "28px 12px", textAlign: "center", color: "var(--text-muted)", fontSize: 13 }}>
+                      No questions match “{questionSearch}”
+                    </div>
+                  )}
+                  <div style={{ display: "flex", flexDirection: "column", gap: 9, maxHeight: 330, overflowY: "auto", paddingRight: 4 }}>
+                    {filteredQuestions.map((question, index) => {
+                      const selected = form.selectedQuestionIds.includes(question.id);
+                      return (
+                        <button
+                          key={question.id}
+                          type="button"
+                          onClick={() => toggleQuestion(question.id)}
+                          style={{
+                            width: "100%", textAlign: "left", cursor: "pointer",
+                            display: "flex", alignItems: "flex-start", gap: 12,
+                            padding: "12px 14px", borderRadius: 12,
+                            border: selected ? "1px solid #10b981" : "1px solid rgba(255,255,255,0.08)",
+                            background: selected ? "rgba(16,185,129,0.08)" : "var(--card)",
+                            color: "var(--text)", transition: "all 0.2s",
+                          }}
+                        >
+                          <span style={{
+                            width: 20, height: 20, borderRadius: 6, flexShrink: 0,
+                            display: "grid", placeItems: "center", marginTop: 1,
+                            background: selected ? "#10b981" : "rgba(255,255,255,0.05)",
+                            border: selected ? "1px solid #10b981" : "1px solid var(--border)",
+                            color: "#fff", fontSize: 12, fontWeight: 900,
+                          }}>{selected ? "✓" : index + 1}</span>
+                          <div style={{ minWidth: 0, flex: 1 }}>
+                            <div style={{ fontSize: 13, lineHeight: 1.55 }}>{question.question}</div>
+                            <span style={{
+                              display: "inline-flex", marginTop: 7, padding: "2px 8px", borderRadius: 99,
+                              fontSize: 10, fontWeight: 800,
+                              color: question.difficulty === "Hard" ? "#ef4444" : question.difficulty === "Medium" ? "#f59e0b" : "#10b981",
+                              background: question.difficulty === "Hard" ? "rgba(239,68,68,0.10)" : question.difficulty === "Medium" ? "rgba(245,158,11,0.10)" : "rgba(16,185,129,0.10)",
+                            }}>{question.difficulty || getQuestionDifficulty(question.question)}</span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
             </div>
           )}
 
@@ -343,13 +636,13 @@ export default function VoiceSetup() {
           >
             {isLast
               ? "Begin Voice Interview"
-              : `Next: ${STEPS[step + 1]?.label} →`}
+              : `Next: ${setupSteps[step + 1]?.label} →`}
           </button>
         </div>
 
         {/* Dots */}
         <div style={{ display: "flex", gap: 6, justifyContent: "center", marginTop: 20 }}>
-          {STEPS.map((_, i) => (
+          {setupSteps.map((_, i) => (
             <div key={i} style={{
               width: i === step ? 20 : 6, height: 6, borderRadius: 99,
               background: i <= step ? "#10b981" : "rgba(255,255,255,0.1)",
